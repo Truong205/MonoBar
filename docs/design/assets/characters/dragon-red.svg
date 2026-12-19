@@ -1,0 +1,157 @@
+<svg viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Tiểu Long Đại Gia màu Đỏ">
+  <style>.expr-bluff,.expr-liar,.expr-win{display:none;}</style>
+              <ellipse class="part-shadow" cx="138" cy="324" rx="56" ry="12" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Tail (Crimson + Flame Gold Tuft so zero confusion with Green!) -->
+                <g class="part-tail rig-part">
+                  <path d="M114,234 Q82,246 58,224 Q46,212 42,198 L54,203 Q65,222 86,230 Q100,234 116,225 Z" fill="#C42B1E" />
+                  <path d="M114,238 Q82,250 56,228 Q50,222 46,214 L56,216 Q72,236 112,231 Z" fill="#F5C342" />
+                  <polygon points="48,205 20,192 37,185 26,170 48,181 53,165 60,192" fill="#F5A623" />
+                  <polygon points="48,205 32,188 48,181 55,196" fill="#FFD65C" />
+                </g>
+
+                <!-- Wings -->
+                <g class="part-wing-l rig-part">
+                  <path d="M110,164 L54,122 Q64,154 64,175 Q78,167 86,172 Q94,176 98,186 Z" fill="#FFF3DC" />
+                  <path d="M110,164 L64,175 Q78,167 86,172 Q94,176 98,186 Z" fill="#E3D2B3" />
+                  <path d="M110,164 L54,122 L59,117 L113,157 Z" fill="#A82317" />
+                  <path d="M110,164 L64,175 L66,169 L109,159 Z" fill="#C42B1E" />
+                </g>
+                <g class="part-wing-r rig-part">
+                  <path d="M166,164 L218,128 Q208,155 207,175 Q194,168 186,173 Q180,178 177,186 Z" fill="#EFE2C8" />
+                  <path d="M166,164 L207,175 Q194,168 186,173 Q180,178 177,186 Z" fill="#D6C29E" />
+                  <path d="M166,164 L218,128 L213,123 L163,157 Z" fill="#961D12" />
+                </g>
+
+                <!-- Legs -->
+                <g class="part-legs rig-part">
+                  <path d="M104,234 Q96,262 103,286 L95,314 L122,314 L127,282 Q132,258 134,238 Z" fill="#DF3C2E" />
+                  <path d="M119,238 Q121,264 115,314 L122,314 L127,282 Q132,258 134,238 Z" fill="#B5291D" />
+                  <path d="M95,302 L123,302 L125,318 L85,318 Q86,307 95,302 Z" fill="#DF3C2E" />
+                  <polygon points="86,318 77,320 87,308" fill="#FAF3E3" />
+                  <polygon points="99,318 94,323 106,318" fill="#FAF3E3" />
+                  <polygon points="113,318 112,323 121,318" fill="#FAF3E3" />
+
+                  <path d="M140,238 Q144,262 150,284 L152,314 L179,314 L174,282 Q178,256 168,234 Z" fill="#C42B1E" />
+                  <path d="M140,238 Q144,262 150,284 L152,314 L164,314 L161,280 Q162,256 156,236 Z" fill="#DF3C2E" />
+                  <path d="M150,302 L178,302 Q188,307 190,318 L150,318 Z" fill="#D13325" />
+                  <polygon points="189,318 198,320 187,308" fill="#FAF3E3" />
+                  <polygon points="172,318 177,323 166,318" fill="#FAF3E3" />
+                  <polygon points="157,318 159,323 151,318" fill="#FAF3E3" />
+                </g>
+
+                <!-- Left Arm -->
+                <g class="part-arm-l rig-part">
+                  <path d="M110,156 L82,184 Q78,189 82,194 L98,218 L110,211 L97,189 L115,170 Z" fill="#DF3C2E" />
+                  <path d="M110,156 L82,184 L91,188 L115,170 Z" fill="#F2614E" />
+                  <path d="M96,209 L112,207 L115,220 L100,221 Z" fill="#DF3C2E" />
+                </g>
+
+                <!-- Torso + Sleek Charcoal-Black Tycoon Vest (keeps RED 100% pure!) -->
+                <g class="part-torso rig-part">
+                  <path d="M108,144 L166,144 Q179,192 174,234 Q162,256 138,256 Q114,256 102,234 Q97,192 108,144 Z" fill="#DF3C2E" />
+                  <path d="M148,144 L166,144 Q179,192 174,234 Q162,256 146,256 Z" fill="#B5291D" />
+                  <path d="M124,148 L155,148 Q161,200 156,249 Q140,253 122,249 Q118,200 124,148 Z" fill="#F5C342" />
+                  <path d="M144,148 L155,148 Q161,200 156,249 L144,250 Z" fill="#DFA724" />
+                  <polygon points="122,178 156,178 156,182 122,182" fill="#CC9018" />
+                  <polygon points="122,202 156,202 156,206 122,206" fill="#CC9018" />
+                  <polygon points="123,225 155,225 155,229 123,229" fill="#CC9018" />
+
+                  <!-- Sleek Dark Charcoal Vest (replaces teal so zero clash with Green/Blue!) -->
+                  <path d="M106,144 L126,144 L141,193 L137,232 L103,218 Q101,182 106,144 Z" fill="#2A343E" />
+                  <polygon points="118,144 126,144 141,193 125,180 114,162" fill="#414F5E" />
+                  <path d="M168,144 L150,144 L140,193 L143,232 L174,218 Q175,182 168,144 Z" fill="#1C242C" />
+                  <polygon points="158,144 150,144 140,193 154,180 162,162" fill="#2E3945" />
+                  <polygon points="110,203 126,206 125,210 109,207" fill="#141A20" />
+                  <polygon points="153,206 167,203 168,207 154,210" fill="#10151A" />
+                  <polygon points="137,194 147,194 150,202 145,208 139,208 134,202" fill="#FFD34D" />
+                  <rect x="140" y="198" width="4" height="6" fill="#A66D12" />
+                </g>
+
+                <!-- Right Arm + Isometric Die -->
+                <g class="part-arm-r rig-part">
+                  <path d="M166,158 L192,175 Q197,177 200,172 L216,142 L204,135 L188,160 L169,147 Z" fill="#C42B1E" />
+                  <path d="M192,175 L216,142 L209,138 L189,167 Z" fill="#DF3C2E" />
+                  <path d="M202,136 L217,142 L222,128 L209,122 Z" fill="#DF3C2E" />
+                  <g transform="translate(216, 102)">
+                    <g class="part-prop-float">
+                      <polygon points="0,-20 20,-10 0,0 -20,-10" fill="#FAF4E6" />
+                      <polygon points="-20,-10 0,0 0,22 -20,12" fill="#E5D9BF" />
+                      <polygon points="20,-10 0,0 0,22 20,12" fill="#CFC0A0" />
+                      <polygon points="-8,-11 -3,-13 0,-11 -5,-9" fill="#C42B1E" />
+                      <polygon points="1,-8 6,-10 9,-8 4,-6" fill="#C42B1E" />
+                      <polygon points="-15,-2 -11,0 -11,4 -15,2" fill="#A62216" />
+                      <polygon points="-11,4 -7,6 -7,10 -11,8" fill="#A62216" />
+                      <polygon points="-7,10 -3,12 -3,16 -7,14" fill="#A62216" />
+                      <polygon points="8,4 13,2 13,7 8,9" fill="#8C1A10" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Dragon Head -->
+                <g class="part-head rig-part">
+                  <path d="M124,126 L150,126 L152,148 L122,148 Z" fill="#DF3C2E" />
+                  <path d="M132,128 L150,128 L152,148 L132,148 Z" fill="#F5C342" />
+                  <path d="M118,66 Q104,48 97,32 L110,31 Q118,46 130,60 Z" fill="#E0A628" />
+                  <path d="M118,66 Q104,48 97,32 L104,32 Q112,48 123,63 Z" fill="#FFD663" />
+                  <path d="M150,64 Q162,48 168,32 L156,31 Q148,45 140,58 Z" fill="#C98E1C" />
+                  <path d="M150,64 Q162,48 168,32 L162,32 Q153,47 145,61 Z" fill="#F5C342" />
+                  <!-- Flame Orange-Gold Crest (harmonious with Red) -->
+                  <polygon points="120,64 130,36 140,54 150,40 154,64" fill="#F59E23" />
+                  <polygon points="120,64 130,36 136,58" fill="#FFD354" />
+                  <polygon points="106,78 82,65 95,88 108,88" fill="#B5291D" />
+                  <polygon points="106,78 82,65 100,82" fill="#DF3C2E" />
+                  <polygon points="166,78 184,70 174,88 164,88" fill="#9E2116" />
+                  <polygon points="108,92 87,98 98,108 89,116 114,114" fill="#F5C342" />
+                  <polygon points="108,104 89,116 114,114" fill="#D99B1E" />
+                  <path d="M107,68 Q126,54 156,58 Q169,66 170,84 L184,92 Q187,104 176,114 L152,128 Q126,130 112,116 Q102,98 107,68 Z" fill="#DF3C2E" />
+                  <path d="M107,68 Q126,54 156,58 Q165,64 166,72 L114,76 Z" fill="#F2614E" />
+                  <polygon points="136,88 184,92 180,99 140,97" fill="#F2614E" />
+                  <path d="M124,114 L175,114 Q167,128 148,130 Q132,129 124,114 Z" fill="#F5C342" />
+                  <path d="M148,114 L175,114 Q167,128 148,130 Z" fill="#DBA129" />
+                  <polygon points="168,96 173,97 172,101 167,100" fill="#8C1E12" />
+                  <polygon points="177,96 181,97 180,101 176,100" fill="#8C1E12" />
+
+                  <g class="expr-normal">
+                    <path d="M134,112 Q156,113 176,108 L174,113 Q155,117 134,115 Z" fill="#8C1E12" />
+                    <polygon points="162,111 167,111 165,118" fill="#FFFFFF" />
+                    <polygon points="116,72 140,76 138,82 114,78" fill="#F5C342" />
+                    <polygon points="150,74 170,69 172,75 152,80" fill="#F5C342" />
+                  </g>
+                  <g class="expr-bluff">
+                    <path d="M132,113 Q156,112 178,106 L176,112 Q155,117 132,116 Z" fill="#8C1E12" />
+                    <polygon points="165,109 171,109 169,117" fill="#FFFFFF" />
+                    <polygon points="116,74 141,79 139,84 114,79" fill="#F5C342" />
+                    <polygon points="150,78 172,68 173,74 152,82" fill="#F5C342" />
+                  </g>
+                  <g class="expr-liar">
+                    <ellipse cx="129" cy="82" rx="7.5" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="130" cy="82" r="3" fill="#161C22" />
+                    <ellipse cx="157" cy="82" rx="7.5" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="157" cy="82" r="3" fill="#161C22" />
+                    <polygon points="118,69 138,73 137,77 117,73" fill="#F5C342" />
+                    <polygon points="150,73 168,68 169,72 151,77" fill="#F5C342" />
+                    <path d="M140,108 L170,108 Q167,122 155,122 Q143,122 140,108 Z" fill="#7D180E" />
+                    <polygon points="146,108 152,108 149,113" fill="#FFFFFF" />
+                    <polygon points="160,108 166,108 163,113" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-win">
+                    <path d="M132,108 L178,106 Q172,121 155,121 Q138,121 132,108 Z" fill="#7D180E" />
+                    <polygon points="136,108 174,107 172,112 138,112" fill="#FFFFFF" />
+                    <polygon points="115,70 140,73 139,79 114,76" fill="#F5C342" />
+                    <polygon points="149,73 171,67 172,73 150,79" fill="#F5C342" />
+                  </g>
+
+                  <g class="part-glasses rig-part">
+                    <polygon points="106,84 120,86 120,90 106,88" fill="#181E26" />
+                    <polygon points="118,80 146,82 142,98 121,96" fill="#181E26" />
+                    <polygon points="145,83 153,83 153,88 145,88" fill="#181E26" />
+                    <polygon points="152,81 178,79 174,96 154,97" fill="#232B36" />
+                    <polygon points="124,82 130,82 125,95 121,95" fill="#FFFFFF" opacity="0.88" />
+                    <polygon points="133,83 136,83 131,96 129,96" fill="#FFFFFF" opacity="0.55" />
+                    <polygon points="158,82 164,81 159,95 155,95" fill="#FFFFFF" opacity="0.88" />
+                  </g>
+                </g>
+              </g>
+            </svg>

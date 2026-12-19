@@ -1,0 +1,154 @@
+<svg viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Ếch Nón Lá màu Xanh lá">
+  <style>.expr-bluff,.expr-liar,.expr-win{display:none;}</style>
+              <ellipse class="part-shadow" cx="138" cy="324" rx="58" ry="13" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Sturdy Frog Legs & Webbed Feet -->
+                <g class="part-legs rig-part">
+                  <!-- Left Frog Leg -->
+                  <path d="M92,248 Q78,274 96,304 L124,304 Q122,276 126,252 Z" fill="#23A455" />
+                  <path d="M110,252 Q111,278 110,304 L124,304 Q122,276 126,252 Z" fill="#187E40" />
+                  <!-- Left Webbed Foot -->
+                  <path d="M74,316 L94,298 L126,302 L128,318 L111,314 L102,322 L92,314 Z" fill="#1E914B" />
+                  <polygon points="74,316 94,298 106,315" fill="#2DC067" />
+
+                  <!-- Right Frog Leg -->
+                  <path d="M150,252 Q154,278 152,304 L182,304 Q198,274 184,248 Z" fill="#187E40" />
+                  <path d="M150,252 Q154,278 152,304 L167,304 Q172,276 168,250 Z" fill="#23A455" />
+                  <!-- Right Webbed Foot -->
+                  <path d="M150,302 L182,298 L204,316 L186,314 L176,322 L166,314 L148,318 Z" fill="#187E40" />
+                  <polygon points="150,302 182,298 176,322 166,314 148,318" fill="#23A455" />
+                </g>
+
+                <!-- Left Arm (Resting cheekily on belly/hip) -->
+                <g class="part-arm-l rig-part">
+                  <path d="M98,180 Q68,200 76,226 L98,236 L106,223 L92,216 Q89,204 106,192 Z" fill="#23A455" />
+                  <path d="M98,180 Q68,200 76,226 L86,220 Q82,204 102,188 Z" fill="#46C775" />
+                  <polygon points="94,224 109,220 112,235 97,238" fill="#23A455" />
+                </g>
+
+                <!-- Plump Geometric Frog Torso + Green Silk Scarf & Gold Bow -->
+                <g class="part-torso rig-part">
+                  <!-- Main Emerald Body -->
+                  <path d="M96,162 Q138,148 180,162 Q196,214 182,256 Q162,278 138,278 Q114,278 94,256 Q80,214 96,162 Z" fill="#23A455" />
+                  <!-- Hard-edge right shadow -->
+                  <path d="M152,156 L180,162 Q196,214 182,256 Q166,276 146,278 Q164,230 152,156 Z" fill="#187E40" />
+                  <!-- Cream-Mint Belly -->
+                  <path d="M110,180 Q138,172 166,180 Q174,224 162,260 Q138,268 114,260 Q102,224 110,180 Z" fill="#E9F7DC" />
+                  <path d="M145,176 L166,180 Q174,224 162,260 L145,264 Z" fill="#CFE8BA" />
+                  <!-- Deep Forest Waist Sash -->
+                  <path d="M95,222 Q138,232 181,222 L180,238 Q138,248 96,238 Z" fill="#126132" />
+                  <polygon points="128,225 148,225 148,243 128,243" fill="#F2BE2B" />
+                  <polygon points="134,230 142,230 142,238 134,238" fill="#126132" />
+                  <!-- Crisp Gold-Trimmed Bowtie under chin -->
+                  <polygon points="138,172 117,162 115,180" fill="#F2BE2B" />
+                  <polygon points="138,172 159,162 161,180" fill="#D99B14" />
+                  <polygon points="133,167 143,167 144,177 132,177" fill="#FFF3C4" />
+                </g>
+
+                <!-- Right Arm (Holding Gleaming Gold Coin / Lotus Cane!) -->
+                <g class="part-arm-r rig-part">
+                  <path d="M174,178 L204,190 L220,156 L207,149 L195,174 L174,166 Z" fill="#187E40" />
+                  <path d="M204,190 L220,156 L212,152 L198,182 Z" fill="#23A455" />
+                  <!-- Frog Hand -->
+                  <path d="M206,149 L222,155 L226,141 L212,135 Z" fill="#23A455" />
+                  <!-- Floating Gold Lucky Coin (Nested translate!) -->
+                  <g transform="translate(220, 114)">
+                    <g class="part-prop-float">
+                      <!-- Coin thickness -->
+                      <ellipse cx="4" cy="2" rx="20" ry="20" fill="#C48610" />
+                      <!-- Coin front face -->
+                      <ellipse cx="0" cy="0" rx="20" ry="20" fill="#F5C332" />
+                      <path d="M0,-20 A20,20 0 0,1 0,20 L0,0 Z" fill="#E3A518" />
+                      <!-- Inner square hole (Vietnamese cổ tiền!) -->
+                      <rect x="-6" y="-6" width="12" height="12" fill="#F6F0E4" />
+                      <polygon points="-6,-6 6,-6 6,-3 -3,-3 -3,6 -6,6" fill="#B5780C" />
+                      <!-- Sharp highlight slash -->
+                      <polygon points="-13,-10 -8,-14 -4,-10 -9,-6" fill="#FFF5C4" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- EXPRESSIVE FROG HEAD + ICONIC TILTED VIETNAMESE NÓN LÁ -->
+                <g class="part-head rig-part">
+                  <!-- Wide Geometric Frog Face -->
+                  <path d="M84,126 Q84,96 138,94 Q192,96 192,126 Q192,164 138,168 Q84,164 84,126 Z" fill="#23A455" />
+                  <!-- Sunlit Upper Cheek Plane -->
+                  <path d="M88,116 Q138,96 188,116 L176,132 Q138,120 100,132 Z" fill="#46C775" />
+                  <!-- Right Face Shadow -->
+                  <path d="M154,96 Q192,100 192,126 Q192,160 144,168 Q166,144 154,96 Z" fill="#187E40" />
+                  <!-- Mint Chin / Throat Pouch -->
+                  <path d="M104,146 Q138,154 172,146 Q164,168 138,170 Q112,168 104,146 Z" fill="#E9F7DC" />
+                  <!-- Cute Geometric Blush Dots -->
+                  <polygon points="94,132 108,132 106,139 95,139" fill="#F29B7E" opacity="0.72" />
+                  <polygon points="168,132 182,132 181,139 170,139" fill="#E8886A" opacity="0.62" />
+
+                  <!-- Big Perched Frog Eye Bumps -->
+                  <circle cx="112" cy="96" r="20" fill="#23A455" />
+                  <circle cx="164" cy="96" r="20" fill="#1D8F49" />
+
+                  <!-- Frog Expressions -->
+                  <g class="expr-normal">
+                    <!-- Big Expressive Eyes -->
+                    <circle cx="112" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="115" cy="96" r="7" fill="#16221C" />
+                    <circle cx="117.5" cy="93" r="2.5" fill="#FFFFFF" />
+                    <!-- Cheeky half-lid -->
+                    <path d="M98,92 L126,88 L126,82 L98,82 Z" fill="#23A455" />
+
+                    <circle cx="164" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="166" cy="96" r="7" fill="#16221C" />
+                    <circle cx="168.5" cy="93" r="2.5" fill="#FFFFFF" />
+                    <path d="M150,88 L178,92 L178,82 L150,82 Z" fill="#1D8F49" />
+
+                    <!-- Wide Confident Frog Grin -->
+                    <path d="M104,134 Q138,148 174,131 L172,138 Q138,154 104,139 Z" fill="#114A27" />
+                  </g>
+
+                  <g class="expr-bluff">
+                    <circle cx="112" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="119" cy="97" r="6" fill="#16221C" />
+                    <polygon points="97,81 127,81 127,94 97,92" fill="#23A455" />
+
+                    <circle cx="164" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="171" cy="97" r="6" fill="#16221C" />
+                    <polygon points="149,81 179,81 179,92 149,94" fill="#1D8F49" />
+
+                    <path d="M108,139 Q142,144 176,128 L174,134 Q142,150 108,143 Z" fill="#114A27" />
+                  </g>
+
+                  <g class="expr-liar">
+                    <circle cx="112" cy="96" r="16" fill="#FFFFFF" />
+                    <circle cx="112" cy="96" r="4" fill="#16221C" />
+                    <circle cx="164" cy="96" r="16" fill="#FFFFFF" />
+                    <circle cx="164" cy="96" r="4" fill="#16221C" />
+                    <!-- Shocked O mouth with tiny pink tongue -->
+                    <ellipse cx="138" cy="142" rx="18" ry="13" fill="#114A27" />
+                    <ellipse cx="138" cy="148" rx="11" ry="6" fill="#E86A5A" />
+                  </g>
+
+                  <g class="expr-win">
+                    <path d="M100,100 Q112,84 124,100 L120,103 Q112,91 104,103 Z" fill="#114A27" />
+                    <path d="M152,100 Q164,84 176,100 L172,103 Q164,91 156,103 Z" fill="#114A27" />
+                    <path d="M104,132 L172,132 Q166,154 138,155 Q110,154 104,132 Z" fill="#114A27" />
+                    <path d="M118,146 Q138,140 158,146 Q148,154 138,154 Q128,154 118,146 Z" fill="#E86A5A" />
+                  </g>
+
+                  <!-- ICONIC SHARP GEOMETRIC VIETNAMESE NÓN LÁ (Pops up on Liar!) -->
+                  <g class="part-hat rig-part">
+                    <!-- Underside shadow brim -->
+                    <ellipse cx="136" cy="78" rx="68" ry="11" fill="#BA8E45" />
+                    <!-- Conical Straw Hat Main Triangle -->
+                    <polygon points="136,24 68,78 204,78" fill="#EBD08A" />
+                    <!-- Hard-edge right shadow plane -->
+                    <polygon points="136,24 204,78 136,78" fill="#D4B263" />
+                    <!-- Clean geometric bamboo weave bands -->
+                    <polygon points="104,50 168,50 172,54 100,54" fill="#C49E4D" />
+                    <polygon points="84,65 188,65 192,69 80,69" fill="#C49E4D" />
+                    <!-- Green silk hat ribbon & tiny leaf accent -->
+                    <polygon points="122,36 150,36 153,41 119,41" fill="#1D8C48" />
+                    <polygon points="164,66 184,56 178,72" fill="#2DC067" />
+                  </g>
+                </g>
+              </g>
+            </svg>

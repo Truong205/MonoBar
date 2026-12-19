@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonoBar · Kho Asset Bàn Giao (Nhân Vật · 2 Bộ Nhà · 6 Ô Đặc Biệt · Nền Động)</title>
+  <link rel="stylesheet" href="./assets/ui/animations.css" />
+  <style>
+    :root {
+      --bg: #EEF4F7;
+      --surface: #FFFFFF;
+      --border: #D6E1E8;
+      --ink: #1B2B36;
+      --muted: #586C7A;
+      --accent: #167E72;
+      --p-yellow: #E6A010;
+      --p-green: #24A34E;
+      --p-blue: #1984D6;
+      --p-red: #DF3542;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #E3F0F6 0%, #F4F1EA 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 22px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(20, 42, 56, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .topbar h1 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+    .topbar p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn, .nav-link {
+      appearance: none;
+      border: 1.5px solid #CFDCE3;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .btn:hover, .nav-link:hover { background: #F0F8F7; border-color: #8FC0B9; }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .nav-link.primary { background: #1B3342; border-color: #1B3342; color: #FFFFFF; }
+    .nav-link.primary:hover { background: #26485D; }
+
+    /* Section Header */
+    .section-block {
+      margin-bottom: 28px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 8px 22px rgba(20, 42, 56, 0.06);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #E5ECEF;
+    }
+
+    .section-head h2 { margin: 0; font-size: 16.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .head-code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1F5B70;
+      background: #E7F2F7;
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+    .section-head .sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .control-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #D3DDE4;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .swatch-btn.active { border-color: #1B2B36; background: #1B2B36; color: #FFFFFF; }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+
+    @media (max-width: 1120px) {
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-5, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Asset Cards */
+    .asset-card {
+      background: var(--surface);
+      border: 1.5px solid #DFE7EC;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asset-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, #FCFBF7 0%, #EFEAE0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #E8ECEF;
+      overflow: hidden;
+    }
+    .asset-stage.char-stage { height: 248px; }
+    .asset-stage.tile-stage { height: 196px; }
+    .asset-stage.corner-stage { height: 214px; }
+
+    .asset-stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .char-stage svg.char-svg { width: 184px; height: 232px; }
+
+    .avatar-chip {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      width: 56px;
+      height: 56px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      padding: 3px;
+      box-shadow: 0 4px 10px rgba(15, 34, 48, 0.18);
+    }
+    .avatar-chip-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .asset-meta {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .asset-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .asset-title-row strong { font-size: 13.5px; }
+    .tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E8F2F6;
+      color: #245068;
+      white-space: nowrap;
+    }
+
+    .file-path {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 10.5px;
+      color: #3A6075;
+      background: #F2F6F9;
+      padding: 3px 6px;
+      border-radius: 6px;
+      overflow-wrap: break-word;
+      line-height: 1.35;
+    }
+
+    .asset-desc { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; line-height: 1.38; }
+
+    /* Standalone Background Inspector */
+    .bg-stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #C8D9E2;
+      background: #CFE6F2;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.45) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.45) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.45) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.45) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .bg-stage-wrap svg { width: 100%; height: 100%; display: block; }
+
+    .layer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #F4F8FA;
+      border: 1px solid #D3DFE6;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .layer-toggle input { accent-color: var(--accent); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>📦 MonoBar · Kho Asset Bàn Giao Độc Lập</h1>
+        <p>Tách riêng 100% Nhân vật (<code class="head-code">.svg</code>) · 2 Bộ Kiến trúc Nhà · Resort · 6 Ô đặc biệt · Nền động phân lớp · Engine Isometric 3D dùng chung</p>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-link primary" href="./board-demo.html">🎲 Mở Bàn Cờ Hoàn Chỉnh</a>
+        <a class="nav-link" href="./characters-demo.html">🧍 Trang Test 4 Nhân Vật</a>
+      </div>
+    </header>
+
+    <!-- ==================== 1. STANDALONE CHARACTERS (.SVG) ==================== -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>1. 4 Nhân Vật Độc Lập <code class="head-code">assets/characters/*.svg</code></h2>
+          <p class="sub">Mỗi nhân vật là một file <code class="head-code">.svg</code> riêng có sẵn 6–11 nhóm xương (<code class="head-code">.rig-part</code>) và 4 bộ biểu cảm — tải chung cho cả quân cờ và Avatar HUD.</p>
+        </div>
+        <div class="control-bar" id="charAnimControls">
+          <button class="btn active" data-anim="idle">Đứng thở</button>
+          <button class="btn" data-anim="hop">Nhảy ô</button>
+          <button class="btn" data-anim="bluff">Khai gian</button>
+          <button class="btn" data-anim="liar">Bị bắt Liar!</button>
+          <button class="btn" data-anim="win">Ăn mừng</button>
+          <button class="btn" id="btnToggleRig">Hiện khung lớp Rig</button>
+        </div>
+      </div>
+      <div class="grid-4" id="charactersGrid"></div>
+    </section>
+
+    <!-- ==================== 2. BUILDING SKIN: VIETNAMESE + RESORT ==================== -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>2. Bộ Kiến Trúc Việt Nam <code class="head-code">assets/buildings/skin-vietnam.js</code> <code class="head-code">resort.js</code></h2>
+          <p class="sub">Tường vàng Hội An, cửa lá sách xanh ngọc, ngói lưu ly đổi màu tự động theo chủ sở hữu. Đổi màu bên phải để test cả 4 người chơi.</p>
+        </div>
+        <div class="control-bar" id="ownerColorSwitcher"></div>
+      </div>
+      <div class="grid-5" id="vnBuildingsGrid"></div>
+    </section>
+
+    <!-- ==================== 3. BUILDING SKIN: MODERN (SAVED OPTION) ==================== -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>3. Bộ Kiến Trúc Hiện Đại — Option Đã Lưu <code class="head-code">assets/buildings/skin-modern.js</code></h2>
+          <p class="sub">Phong cách Business Tour tường kem trắng + mái màu rực rỡ (Nhà vườn · Cửa hiệu · Chung cư chảo vệ tinh · Khách sạn 4 tháp).</p>
+        </div>
+        <span class="tag">Skin ID: modern</span>
+      </div>
+      <div class="grid-4" id="modernBuildingsGrid"></div>
+    </section>
+
+    <!-- ==================== 4. 6 SPECIAL TILES + 2 STATUS OVERLAYS ==================== -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>4. 6 Ô Đặc Biệt &amp; 2 Hiệu Ứng Trạng Thái <code class="head-code">assets/tiles/special-tiles.js</code></h2>
+          <p class="sub">Mỗi ô đặc biệt có hàm render tham số hóa theo tọa độ <code class="head-code">(uOrigin, vOrigin)</code> nên đặt độc lập hoặc lắp vào bất kỳ bản đồ nào đều được.</p>
+        </div>
+        <span class="tag">8 Module Thành Phần</span>
+      </div>
+      <div class="grid-4" id="specialTilesGrid"></div>
+    </section>
+
+    <!-- ==================== 5. STANDALONE LAYERED BACKGROUND (.SVG) ==================== -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>5. Nền Động Phân Lớp Độc Lập <code class="head-code">assets/backgrounds/city-rooftop.svg</code></h2>
+          <p class="sub">Bật/tắt từng lớp SVG bên dưới để kiểm tra tách lớp giữa bầu trời, skyline, hiệu ứng động lặp và đế tháp đỡ bàn cờ.</p>
+        </div>
+        <div class="control-bar" id="bgLayerToggles"></div>
+      </div>
+      <div class="bg-stage-wrap">
+        <svg id="bgPreviewSvg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { PLAYER_PALETTES, CORNER_FILLS } from "./assets/data/palette.js";
+    import { createIsoContext } from "./assets/engine/iso-projection.js";
+    import { CHARACTER_CATALOG, loadCharacterSvgMarkup } from "./assets/characters/index.js";
+    import { renderCityBuilding, renderResortModel } from "./assets/buildings/index.js";
+    import {
+      renderStartCorner,
+      renderIslandCorner,
+      renderFestivalCorner,
+      renderHarborCorner,
+      renderChanceTile,
+      renderTaxTile,
+      renderFestivalArch,
+      renderShieldOverlay
+    } from "./assets/tiles/special-tiles.js";
+    import { mountBackgroundTheme } from "./assets/backgrounds/index.js";
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function createTilePedestalSvg(viewBox, iso, b, fillColor, bevelDepth = 10) {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("viewBox", viewBox);
+      const q0 = iso.iso(b.u0, b.v0), q1 = iso.iso(b.u1, b.v0), q2 = iso.iso(b.u1, b.v1), q3 = iso.iso(b.u0, b.v1);
+      // 3D Stone Bevel Sides
+      iso.el("polygon", {
+        points: iso.pts([q3, q2, [q2[0], q2[1] + bevelDepth], [q3[0], q3[1] + bevelDepth]]),
+        fill: "#A2A5AA"
+      }, svg);
+      iso.el("polygon", {
+        points: iso.pts([q2, q1, [q1[0], q1[1] + bevelDepth], [q2[0], q2[1] + bevelDepth]]),
+        fill: "#7C8086"
+      }, svg);
+      iso.el("polygon", {
+        points: iso.pts([q0, q1, q2, q3]),
+        fill: fillColor,
+        stroke: "#B5AFA4",
+        "stroke-width": "1.3"
+      }, svg);
+      return svg;
+    }
+
+    // =========================================================================
+    // 1. RENDER 4 STANDALONE CHARACTER SVGs
+    // =========================================================================
+    const charactersGrid = document.getElementById("charactersGrid");
+    const charBgGradients = {
+      tycoon: "linear-gradient(180deg, #FFF7D6 0%, #FFE38F 100%)",
+      frog: "linear-gradient(180deg, #E2FAEB 0%, #B8ECCB 100%)",
+      captain: "linear-gradient(180deg, #E2F2FF 0%, #B8DCFA 100%)",
+      dragon: "linear-gradient(180deg, #FFE6E8 0%, #FFC2C7 100%)"
+    };
+
+    async function renderCharactersSection() {
+      const keys = Object.keys(CHARACTER_CATALOG);
+      for (const key of keys) {
+        const { inner, meta } = await loadCharacterSvgMarkup(key);
+        const card = document.createElement("article");
+        card.className = "asset-card";
+        card.innerHTML = `
+          <div class="asset-stage char-stage">
+            <svg class="char-svg anim-idle" viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg">${inner}</svg>
+            <div class="avatar-chip" title="Crop Avatar tự động từ cùng file SVG">
+              <div class="avatar-chip-inner" style="background:${charBgGradients[key]}; box-shadow:inset 0 0 0 2px ${meta.colorHex};">
+                <svg viewBox="${meta.avatarViewBox}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>
+              </div>
+            </div>
+          </div>
+          <div class="asset-meta">
+            <div class="asset-title-row">
+              <strong>${meta.name}</strong>
+              <span class="tag" style="background:${meta.colorHex}22; color:${meta.colorHex};">P${meta.playerIndex + 1} · ${meta.colorName}</span>
+            </div>
+            <div class="file-path">${meta.svgUrl.replace("./", "")}</div>
+            <p class="asset-desc">Nhóm: ${meta.group} · ${meta.rigParts.length} lớp xương rig · 4 biểu cảm.</p>
+          </div>
+        `;
+        charactersGrid.appendChild(card);
+      }
+
+      const animBtns = document.querySelectorAll("#charAnimControls [data-anim]");
+      animBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const anim = btn.dataset.anim;
+          animBtns.forEach(b => b.classList.toggle("active", b === btn));
+          document.querySelectorAll("#charactersGrid .char-svg").forEach(svg => {
+            svg.classList.remove("anim-idle", "anim-hop", "anim-bluff", "anim-liar", "anim-win");
+            svg.classList.add("anim-" + anim);
+          });
+        });
+      });
+
+      const rigBtn = document.getElementById("btnToggleRig");
+      rigBtn.addEventListener("click", () => {
+        const on = document.body.classList.toggle("show-rig");
+        rigBtn.classList.toggle("active", on);
+      });
+    }
+
+    // =========================================================================
+    // 2 & 3. RENDER BUILDING SKINS (VN + RESORT & MODERN) WITH 4-COLOR SWITCHER
+    // =========================================================================
+    let selectedOwner = 3; // Default Red (vivid), user can switch to 0/1/2/3
+    const ownerSwitcher = document.getElementById("ownerColorSwitcher");
+    const vnGrid = document.getElementById("vnBuildingsGrid");
+    const modernGrid = document.getElementById("modernBuildingsGrid");
+
+    const VN_CARDS = [
+      { kind: "city", tier: 1, title: "Cấp 1 · Nhà Ngói", tag: "Tier 1", path: "assets/buildings/skin-vietnam.js · drawVnTileHouse()", desc: "Nhà cấp 4 tường vàng, cửa lá sách xanh ngọc, mái ngói lưu ly." },
+      { kind: "city", tier: 2, title: "Cấp 2 · Cụm Nhà Ống", tag: "Tier 2", path: "assets/buildings/skin-vietnam.js · drawVnTownhouse()", desc: "Nhà ngói + Nhà ống 2 tầng mái hiên bạt sọc đỏ-kem & biển hiệu." },
+      { kind: "city", tier: 3, title: "Cấp 3 · Phố Cổ Hội An", tag: "Tier 3", path: "assets/buildings/skin-vietnam.js · drawVnShophouse3F()", desc: "Tòa nhà phố 3 tầng mái đầu hồi giật cấp + đèn lồng đỏ treo ban công." },
+      { kind: "city", tier: 4, title: "Cấp 4 · Khách Sạn Đông Dương", tag: "Hotel", path: "assets/buildings/skin-vietnam.js · drawVnIndochineHotel()", desc: "Biệt thự Đông Dương 3 cửa vòm, chậu hoa giấy hồng & chóp mái." },
+      { kind: "resort", title: "Ô Resort Du Lịch", tag: "Resort", path: "assets/buildings/resort.js · renderResortModel()", desc: "Vịnh nước xanh ngọc, dừa nhiệt đới và cặp chòi lục giác có cờ." }
+    ];
+
+    const MODERN_CARDS = [
+      { kind: "city", tier: 1, title: "Cấp 1 · Nhà Vườn", tag: "Tier 1", path: "assets/buildings/skin-modern.js · drawModernCottage()", desc: "Biệt thự mini tường kem trắng, mái dốc chữ A theo màu chủ đất." },
+      { kind: "city", tier: 2, title: "Cấp 2 · Nhà + Cửa Hiệu", tag: "Tier 2", path: "assets/buildings/skin-modern.js · drawModernShop()", desc: "Nhà vườn ghép cửa hiệu mái hiên sọc + cục điều hòa mái." },
+      { kind: "city", tier: 3, title: "Cấp 3 · Cụm Chung Cư", tag: "Tier 3", path: "assets/buildings/skin-modern.js · drawModernApartment()", desc: "Khối chung cư 3 tầng + chảo vệ tinh sân thượng kèm 2 căn mặt tiền." },
+      { kind: "city", tier: 4, title: "Cấp 4 · Khách Sạn 4 Tháp", tag: "Hotel", path: "assets/buildings/skin-modern.js · drawModernHotel()", desc: "Khách sạn 4 chóp nhọn, sảnh vòm đón khách và 2 bồn cỏ xanh." }
+    ];
+
+    function buildOwnerSwitcher() {
+      ownerSwitcher.innerHTML = "";
+      Object.values(PLAYER_PALETTES).forEach(pal => {
+        const btn = document.createElement("button");
+        btn.className = "swatch-btn" + (pal.id === selectedOwner ? " active" : "");
+        btn.innerHTML = `<span class="swatch-dot" style="background:${pal.hex};"></span>${pal.label}`;
+        btn.addEventListener("click", () => {
+          selectedOwner = pal.id;
+          buildOwnerSwitcher();
+          renderBuildingSections();
+        });
+        ownerSwitcher.appendChild(btn);
+      });
+    }
+
+    function renderBuildingCard(grid, spec, skinId) {
+      const iso = createIsoContext({ CX: 140, TOP_Y: 102, STEP_X: 62, STEP_Y: 34.3, Z_SCALE: 54 });
+      const b = { u0: 0, u1: iso.cfg.TILE_SIZE, v0: 0, v1: iso.cfg.CORNER_SIZE, side: "bl" };
+      const fill = spec.kind === "resort" ? "#F7E5C4" : "#E8DDD2";
+      const svg = createTilePedestalSvg("0 0 245 202", iso, b, fill, 10);
+
+      if (spec.kind === "resort") {
+        renderResortModel(iso, svg, b, selectedOwner);
+      } else {
+        renderCityBuilding(iso, svg, { owner: selectedOwner, tier: spec.tier }, b, skinId);
+      }
+
+      const card = document.createElement("article");
+      card.className = "asset-card";
+      card.innerHTML = `
+        <div class="asset-stage tile-stage"></div>
+        <div class="asset-meta">
+          <div class="asset-title-row">
+            <strong>${spec.title}</strong>
+            <span class="tag">${spec.tag}</span>
+          </div>
+          <div class="file-path">${spec.path}</div>
+          <p class="asset-desc">${spec.desc}</p>
+        </div>
+      `;
+      card.querySelector(".asset-stage").appendChild(svg);
+      grid.appendChild(card);
+    }
+
+    function renderBuildingSections() {
+      vnGrid.innerHTML = "";
+      modernGrid.innerHTML = "";
+      VN_CARDS.forEach(spec => renderBuildingCard(vnGrid, spec, "vn"));
+      MODERN_CARDS.forEach(spec => renderBuildingCard(modernGrid, spec, "modern"));
+    }
+
+    // =========================================================================
+    // 4. RENDER 6 SPECIAL TILES + 2 STATUS OVERLAYS
+    // =========================================================================
+    function renderSpecialTilesSection() {
+      const grid = document.getElementById("specialTilesGrid");
+      const isoCorner = createIsoContext({ CX: 130, TOP_Y: 96, STEP_X: 62, STEP_Y: 34.3, Z_SCALE: 54 });
+      const C = isoCorner.cfg.CORNER_SIZE;
+      const bCorner = { u0: 0, u1: C, v0: 0, v1: C, side: "corner" };
+
+      const specials = [
+        {
+          title: "Góc 00 · Xuất Phát", tag: "Corner", path: "assets/tiles/special-tiles.js · renderStartCorner()",
+          desc: "Cổng chào đỏ mái vàng +300K, 2 lá cờ vẫy và mũi tên 3D chỉ chiều đi.",
+          render: () => {
+            const svg = createTilePedestalSvg("0 0 260 220", isoCorner, bCorner, CORNER_FILLS.start, 11);
+            renderStartCorner(isoCorner, svg, 0, 0, true);
+            return svg;
+          }
+        },
+        {
+          title: "Góc 08 · Đảo Hoang", tag: "Corner", path: "assets/tiles/special-tiles.js · renderIslandCorner()",
+          desc: "Vịnh nước có sóng gợn, đồi cát vàng, chòi lá và cặp dừa cong nhiệt đới.",
+          render: () => {
+            const svg = createTilePedestalSvg("0 0 260 220", isoCorner, bCorner, CORNER_FILLS.island, 11);
+            renderIslandCorner(isoCorner, svg, 0, 0, true);
+            return svg;
+          }
+        },
+        {
+          title: "Góc 16 · Hội Chợ", tag: "Corner", path: "assets/tiles/special-tiles.js · renderFestivalCorner()",
+          desc: "2 gian hàng chợ quê mái bạt sọc đỏ & xanh ngọc, sạp hàng & dây đèn lồng.",
+          render: () => {
+            const svg = createTilePedestalSvg("0 0 260 220", isoCorner, bCorner, CORNER_FILLS.festival, 11);
+            renderFestivalCorner(isoCorner, svg, 0, 0, true);
+            return svg;
+          }
+        },
+        {
+          title: "Góc 24 · Bến Tàu", tag: "Corner", path: "assets/tiles/special-tiles.js · renderHarborCorner()",
+          desc: "Kè đá, nhà bán vé mái xanh, cầu gỗ 3D phao đỏ và tàu khách nhả khói.",
+          render: () => {
+            const svg = createTilePedestalSvg("0 0 260 220", isoCorner, bCorner, CORNER_FILLS.harbor, 11);
+            renderHarborCorner(isoCorner, svg, 0, 0, true);
+            return svg;
+          }
+        },
+        {
+          title: "Ô Cơ Hội", tag: "Special", path: "assets/tiles/special-tiles.js · renderChanceTile()",
+          desc: "Vòng quay 6 màu xoay chậm, chồng thẻ bài xanh ngọc và huy hiệu '?' nổi.",
+          render: () => {
+            const iso = createIsoContext({ CX: 140, TOP_Y: 96, STEP_X: 62, STEP_Y: 34.3, Z_SCALE: 54 });
+            const b = { u0: 0, u1: iso.cfg.TILE_SIZE, v0: 0, v1: C, side: "bl" };
+            const svg = createTilePedestalSvg("0 0 245 202", iso, b, "#FFF5D6", 10);
+            renderChanceTile(iso, svg, (b.u0 + b.u1) / 2, b.v0 + 0.68);
+            return svg;
+          }
+        },
+        {
+          title: "Ô Thuế (−10%)", tag: "Special", path: "assets/tiles/special-tiles.js · renderTaxTile()",
+          desc: "Quầy thu ngân 3D, hóa đơn trắng, chồng đồng xu vàng và con dấu '%' đỏ.",
+          render: () => {
+            const iso = createIsoContext({ CX: 105, TOP_Y: 96, STEP_X: 62, STEP_Y: 34.3, Z_SCALE: 54 });
+            const b = { u0: 0, u1: C, v0: 0, v1: iso.cfg.TILE_SIZE, side: "br" };
+            const svg = createTilePedestalSvg("0 0 245 202", iso, b, "#DFD8CE", 10);
+            renderTaxTile(iso, svg, b);
+            return svg;
+          }
+        },
+        {
+          title: "Hiệu Ứng · Lễ Hội (×2)", tag: "Overlay", path: "assets/tiles/special-tiles.js · renderFestivalArch()",
+          desc: "Cổng dây cờ tam giác nhiều màu gắn trên ô thành phố đang mở Lễ hội.",
+          render: () => {
+            const iso = createIsoContext({ CX: 140, TOP_Y: 112, STEP_X: 62, STEP_Y: 34.3, Z_SCALE: 54 });
+            const b = { u0: 0, u1: iso.cfg.TILE_SIZE, v0: 0, v1: C, side: "bl" };
+            const svg = createTilePedestalSvg("0 0 245 208", iso, b, "#CFE6C9", 10);
+            renderCityBuilding(iso, svg, { owner: 1, tier: 1 }, b, "vn");
+            renderFestivalArch(iso, svg, (b.u0 + b.u1) / 2, b.v0 + 0.44);
+            return svg;
+          }
+        },
+        {
+          title: "Hiệu Ứng · Khiên Bảo Vệ", tag: "Overlay", path: "assets/tiles/special-tiles.js · renderShieldOverlay()",
+          desc: "Biểu tượng khiên vàng nhún nhẹ gắn cạnh công trình đang có lá chắn bảo vệ.",
+          render: () => {
+            const iso = createIsoContext({ CX: 140, TOP_Y: 112, STEP_X: 62, STEP_Y: 34.3, Z_SCALE: 54 });
+            const b = { u0: 0, u1: iso.cfg.TILE_SIZE, v0: 0, v1: C, side: "bl" };
+            const svg = createTilePedestalSvg("0 0 245 208", iso, b, "#EDD6DE", 10);
+            renderCityBuilding(iso, svg, { owner: 3, tier: 1 }, b, "vn");
+            renderShieldOverlay(iso, svg, (b.u0 + b.u1) / 2, b.v0 + 0.44);
+            return svg;
+          }
+        }
+      ];
+
+      specials.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "asset-card";
+        card.innerHTML = `
+          <div class="asset-stage corner-stage"></div>
+          <div class="asset-meta">
+            <div class="asset-title-row">
+              <strong>${item.title}</strong>
+              <span class="tag">${item.tag}</span>
+            </div>
+            <div class="file-path">${item.path}</div>
+            <p class="asset-desc">${item.desc}</p>
+          </div>
+        `;
+        card.querySelector(".asset-stage").appendChild(item.render());
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 5. STANDALONE BACKGROUND WITH INTERACTIVE LAYER TOGGLES
+    // =========================================================================
+    async function renderBackgroundSection() {
+      const bgSvg = document.getElementById("bgPreviewSvg");
+      await mountBackgroundTheme(bgSvg, "city-rooftop");
+
+      const layers = [
+        { id: "bg-sky", label: "Bầu trời & Mặt trời" },
+        { id: "bg-skyline-far", label: "Skyline xa" },
+        { id: "bg-skyline-mid", label: "Tòa nhà trung cảnh" },
+        { id: "bg-ambient-motion", label: "Mây / Khinh khí cầu / Chim" },
+        { id: "bg-tower-foundation", label: "Đế tháp trung tâm" }
+      ];
+
+      const bar = document.getElementById("bgLayerToggles");
+      layers.forEach(l => {
+        const label = document.createElement("label");
+        label.className = "layer-toggle";
+        label.innerHTML = `<input type="checkbox" checked /><span>${l.label}</span>`;
+        const input = label.querySelector("input");
+        input.addEventListener("change", () => {
+          const node = bgSvg.querySelector("#" + l.id);
+          if (node) node.style.display = input.checked ? "" : "none";
+        });
+        bar.appendChild(label);
+      });
+    }
+
+    async function init() {
+      await renderCharactersSection();
+      buildOwnerSwitcher();
+      renderBuildingSections();
+      renderSpecialTilesSection();
+      await renderBackgroundSection();
+    }
+
+    init().catch(err => {
+      console.error("Asset catalog init failed:", err);
+    });
+  </script>
+</body>
+</html>

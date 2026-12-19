@@ -1,0 +1,110 @@
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-label="Nền động Thành phố trên cao MonoBar">
+  <defs>
+    <linearGradient id="skyCity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69B6E4" />
+      <stop offset="52%" stop-color="#B5E0F4" />
+      <stop offset="100%" stop-color="#E7F3F7" />
+    </linearGradient>
+  </defs>
+
+  <!-- LAYER 1: SKY & SUN HALO -->
+  <g id="bg-sky">
+    <rect width="1600" height="900" fill="url(#skyCity)" />
+    <circle class="sun-pulse" cx="800" cy="112" r="196" fill="#FFF7D6" opacity="0.24" />
+    <circle cx="800" cy="112" r="62" fill="#FFF9E2" opacity="0.48" />
+  </g>
+
+  <!-- LAYER 2: FAR ATMOSPHERIC CITY SKYLINE -->
+  <g id="bg-skyline-far" opacity="0.52" fill="#82B9D2">
+    <polygon points="0,900 0,520 58,520 58,472 118,472 118,548 172,548 172,438 206,404 240,438 240,572 310,572 310,502 380,502 380,900" />
+    <polygon points="1185,900 1185,522 1248,522 1248,458 1318,458 1318,520 1378,520 1378,402 1414,344 1450,402 1450,512 1528,512 1528,464 1600,464 1600,900" />
+  </g>
+
+  <!-- LAYER 3: MID-GROUND ISOMETRIC CITY TOWERS -->
+  <g id="bg-skyline-mid">
+    <polygon points="44,900 44,562 128,516 212,562 212,900" fill="#A6D0E2" />
+    <polygon points="128,516 212,562 212,900 128,900" fill="#86B7CD" />
+    <g fill="#E3F5FC" opacity="0.82">
+      <rect x="62" y="580" width="16" height="22" /><rect x="90" y="566" width="16" height="22" />
+      <rect x="62" y="618" width="16" height="22" /><rect x="90" y="604" width="16" height="22" />
+      <rect x="62" y="656" width="16" height="22" /><rect x="90" y="642" width="16" height="22" />
+      <rect x="146" y="574" width="16" height="22" /><rect x="176" y="590" width="16" height="22" />
+      <rect x="146" y="612" width="16" height="22" /><rect x="176" y="628" width="16" height="22" />
+    </g>
+    <polygon points="194,900 194,638 264,602 334,638 334,900" fill="#B5D8E6" />
+    <polygon points="264,602 334,638 334,900 264,900" fill="#92C0D4" />
+
+    <polygon points="1352,900 1352,548 1434,504 1516,548 1516,900" fill="#A6D0E2" />
+    <polygon points="1434,504 1516,548 1516,900 1434,900" fill="#82B3CA" />
+    <polygon points="1434,454 1440,504 1428,504" fill="#6D9DB3" />
+    <g fill="#E6F7FD" opacity="0.84">
+      <rect x="1370" y="564" width="18" height="20" /><rect x="1400" y="550" width="18" height="20" />
+      <rect x="1370" y="600" width="18" height="20" /><rect x="1400" y="586" width="18" height="20" />
+      <rect x="1454" y="560" width="18" height="20" /><rect x="1484" y="576" width="18" height="20" />
+      <rect x="1454" y="596" width="18" height="20" /><rect x="1484" y="612" width="18" height="20" />
+    </g>
+    <polygon points="1248,900 1248,645 1318,608 1388,645 1388,900" fill="#B6D9E6" />
+    <polygon points="1318,608 1388,645 1388,900 1318,900" fill="#92C0D4" />
+  </g>
+
+  <!-- LAYER 4: LOOPING AMBIENT MOTION (CLOUDS, HOT-AIR BALLOON, SWALLOWS) -->
+  <g id="bg-ambient-motion">
+    <g class="cloud-slow" opacity="0.9">
+      <path d="M0,180 L116,180 Q124,162 106,156 Q96,134 70,140 Q48,128 32,148 Q8,150 0,180 Z" fill="#FFFFFF" />
+    </g>
+    <g class="cloud-med" style="animation-delay:-15s;" opacity="0.76">
+      <path d="M0,290 L148,290 Q156,270 132,264 Q122,238 88,246 Q64,234 44,258 Q12,260 0,290 Z" fill="#FFFFFF" />
+    </g>
+    <g class="cloud-fast" style="animation-delay:-9s;" opacity="0.66">
+      <path d="M0,122 L92,122 Q98,110 84,106 Q76,90 56,96 Q40,88 26,102 Q8,104 0,122 Z" fill="#FFFFFF" />
+    </g>
+
+    <g transform="translate(174, 244)">
+      <g class="balloon-bob">
+        <path d="M0,-36 Q26,-36 28,-8 Q28,12 10,24 L-10,24 Q-28,12 -28,-8 Q-26,-36 0,-36 Z" fill="#E8583E" />
+        <path d="M0,-36 Q13,-36 14,-8 Q14,12 5,24 L-5,24 Q-14,12 -14,-8 Q-13,-36 0,-36 Z" fill="#F5C33B" />
+        <rect x="-8" y="30" width="16" height="11" rx="2" fill="#8C5327" />
+        <line x1="-7" y1="24" x2="-6" y2="30" stroke="#6E401C" stroke-width="1.8" />
+        <line x1="7" y1="24" x2="6" y2="30" stroke="#6E401C" stroke-width="1.8" />
+      </g>
+    </g>
+
+    <g class="bird-glide-1" fill="none" stroke="#4A7A91" stroke-width="2.3" stroke-linecap="round">
+      <path d="M0,192 Q8,184 16,192 Q24,184 32,192" />
+      <path d="M44,208 Q50,202 56,208 Q62,202 68,208" />
+    </g>
+    <g class="bird-glide-2" fill="none" stroke="#4A7A91" stroke-width="2.1" stroke-linecap="round">
+      <path d="M0,256 Q7,249 14,256 Q21,249 28,256" />
+    </g>
+  </g>
+
+  <!-- LAYER 5: CENTRAL SKYSCRAPER TOWER FOUNDATION SUPPORTING THE BOARD -->
+  <g id="bg-tower-foundation">
+    <polygon points="242,430 800,739 800,900 242,900" fill="#DDE6E9" />
+    <polygon points="800,739 1358,430 1358,900 800,900" fill="#B8CBD4" />
+    <polygon points="236,428 800,741 800,756 236,443" fill="#ECE4D5" />
+    <polygon points="800,741 1364,428 1364,443 800,756" fill="#CFC4B2" />
+    <g fill="#74B0CC" opacity="0.65">
+      <polygon points="292,492 334,515 334,900 292,900" />
+      <polygon points="376,539 418,562 418,900 376,900" />
+      <polygon points="460,585 502,608 502,900 460,900" />
+      <polygon points="544,632 586,655 586,900 544,900" />
+      <polygon points="628,678 670,701 670,900 628,900" />
+      <polygon points="712,725 754,748 754,900 712,900" />
+    </g>
+    <g fill="#5B95B0" opacity="0.72">
+      <polygon points="846,748 888,725 888,900 846,900" />
+      <polygon points="930,701 972,678 972,900 930,900" />
+      <polygon points="1014,655 1056,632 1056,900 1014,900" />
+      <polygon points="1098,608 1140,585 1140,900 1098,900" />
+      <polygon points="1182,562 1224,539 1224,900 1182,900" />
+      <polygon points="1266,515 1308,492 1308,900 1266,900" />
+    </g>
+    <g stroke="#F4EFE4" stroke-width="3.5" opacity="0.72">
+      <line x1="242" y1="524" x2="800" y2="833" />
+      <line x1="242" y1="612" x2="800" y2="921" />
+      <line x1="800" y1="833" x2="1358" y2="524" />
+      <line x1="800" y1="921" x2="1358" y2="612" />
+    </g>
+  </g>
+</svg>

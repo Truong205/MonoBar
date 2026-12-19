@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonoBar · Bàn Cờ Tòa Tháp Trên Cao (Kiến Trúc Modular)</title>
+  <link rel="stylesheet" href="./assets/ui/hud.css" />
+  <link rel="stylesheet" href="./assets/ui/animations.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- ==================== BUILDING SKIN SWITCHER + ASSET CATALOG LINK ==================== -->
+    <div class="skin-dock">
+      <span class="skin-label">Bộ nhà:</span>
+      <button class="skin-btn active" id="btnSkinVN">🏮 Việt Nam</button>
+      <button class="skin-btn" id="btnSkinModern">🏢 Hiện đại (đã lưu)</button>
+      <span class="skin-divider" aria-hidden="true"></span>
+      <a class="skin-link" href="./asset-catalog.html" title="Mở trang soi riêng từng nhân vật, bộ nhà, ô đặc biệt và nền">📦 Kho Asset</a>
+    </div>
+
+    <!-- ==================== 4 CORNER PLAYER HUD BANNERS ==================== -->
+    <div class="player-tag pt-tl active-turn" id="hud-p0">
+      <div class="pt-avatar-wrap"><div class="pt-avatar-inner y" id="hudAv-tycoon"></div></div>
+      <div class="pt-body">
+        <div class="pt-ribbon">CÔ BA PHỐ CỔ</div>
+        <div class="pt-plate">
+          <div class="pt-cash-row">
+            <span>1 210 000</span>
+            <svg width="20" height="14" viewBox="0 0 22 15"><rect x="1" y="2" width="20" height="12" rx="2.5" fill="#2CA34D"/><rect x="3" y="4" width="16" height="8" rx="1.5" fill="#63D97F"/><circle cx="11" cy="8" r="2.8" fill="#1F7A38"/></svg>
+          </div>
+          <div class="turn-bar-track"><div class="turn-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-tag pt-tr" id="hud-p1">
+      <div class="pt-avatar-wrap"><div class="pt-avatar-inner g" id="hudAv-frog"></div></div>
+      <div class="pt-body">
+        <div class="pt-ribbon">ẾCH NÓN LÁ</div>
+        <div class="pt-plate">
+          <div class="pt-cash-row">
+            <span>980 000</span>
+            <svg width="20" height="14" viewBox="0 0 22 15"><rect x="1" y="2" width="20" height="12" rx="2.5" fill="#2CA34D"/><rect x="3" y="4" width="16" height="8" rx="1.5" fill="#63D97F"/><circle cx="11" cy="8" r="2.8" fill="#1F7A38"/></svg>
+          </div>
+          <div class="turn-bar-track"><div class="turn-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-tag pt-bl" id="hud-p2">
+      <div class="pt-avatar-wrap"><div class="pt-avatar-inner b" id="hudAv-captain"></div></div>
+      <div class="pt-body">
+        <div class="pt-ribbon">THUYỀN TRƯỞNG</div>
+        <div class="pt-plate">
+          <div class="pt-cash-row">
+            <span>840 000</span>
+            <svg width="20" height="14" viewBox="0 0 22 15"><rect x="1" y="2" width="20" height="12" rx="2.5" fill="#2CA34D"/><rect x="3" y="4" width="16" height="8" rx="1.5" fill="#63D97F"/><circle cx="11" cy="8" r="2.8" fill="#1F7A38"/></svg>
+          </div>
+          <div class="turn-bar-track"><div class="turn-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-tag pt-br" id="hud-p3">
+      <div class="pt-avatar-wrap"><div class="pt-avatar-inner r" id="hudAv-dragon"></div></div>
+      <div class="pt-body">
+        <div class="pt-ribbon">TIỂU LONG</div>
+        <div class="pt-plate">
+          <div class="pt-cash-row">
+            <span>1 450 000</span>
+            <svg width="20" height="14" viewBox="0 0 22 15"><rect x="1" y="2" width="20" height="12" rx="2.5" fill="#2CA34D"/><rect x="3" y="4" width="16" height="8" rx="1.5" fill="#63D97F"/><circle cx="11" cy="8" r="2.8" fill="#1F7A38"/></svg>
+          </div>
+          <div class="turn-bar-track"><div class="turn-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== COMPACT GLOSSY RIGHT-SIDE CIRCULAR BUTTONS ==================== -->
+    <div class="side-rail">
+      <button class="icon-btn gold" id="btnRollTest" data-tip="Tung xúc xắc &amp; Nhảy thử" aria-label="Tung xúc xắc">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFDF5" stroke="#8C5804" stroke-width="2"/><circle cx="8" cy="8" r="1.7" fill="#8C5804"/><circle cx="16" cy="8" r="1.7" fill="#8C5804"/><circle cx="12" cy="12" r="1.7" fill="#8C5804"/><circle cx="8" cy="16" r="1.7" fill="#8C5804"/><circle cx="16" cy="16" r="1.7" fill="#8C5804"/></svg>
+      </button>
+      <button class="icon-btn" id="btnModeLiar" data-tip="Bật/tắt bảng Skip / Liar" aria-label="Skip Liar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </button>
+      <button class="icon-btn active" id="btnModeClean" data-tip="Xem thoáng toàn bàn" aria-label="Xem thoáng bàn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button class="icon-btn" id="btnZoomDemo" data-tip="Phóng to soi nhà &amp; 6 ô đặc biệt (2 góc)" aria-label="Phóng to">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </button>
+      <button class="icon-btn" id="btnCardsDemo" data-tip="Thẻ Cơ hội đang giữ (2 lá)" aria-label="Thẻ Cơ hội">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="16" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v14"/></svg>
+        <span class="icon-badge">2</span>
+      </button>
+    </div>
+
+    <!-- ==================== CENTER PLAZA OVERLAYS ==================== -->
+    <div class="dice-pillar" id="dicePillar">
+      <div class="dice-scoreboard">
+        <div class="dice-num-box" id="diceTotalBadge">5</div>
+        <div class="dice-mini-pair">
+          <div class="die-box" id="die1"></div>
+          <div class="die-box" id="die2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="liar-card hidden" id="liarCard">
+      <div class="liar-ribbon">THUYỀN TRƯỞNG · ĐẾN LƯỢT PHẢN ỨNG</div>
+      <div class="liar-body">
+        <h2 class="liar-title">Cô Ba khai 4 bước</h2>
+        <p class="liar-sub">Đà Lạt → Vũng Tàu (đất trống)<br/>Bước 5 là Cần Thơ · Giá thuê 510K</p>
+        <div class="liar-btns">
+          <button class="cta-btn cta-skip" id="btnSkipDemo">SKIP</button>
+          <button class="cta-btn cta-liar" id="btnLiarDemo">LIAR!</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-status" id="tileTooltip">Bộ nhà Việt Nam (đổi qua lại với Hiện đại ở đỉnh trên) · Bấm kính lúp để soi từng góc bàn hoặc mở Kho Asset</div>
+
+    <!-- ==================== MODULAR SVG SCENE LAYERS (1600 x 900) ==================== -->
+    <svg id="worldSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g id="bgLayer"></g>
+      <g id="boardLayer"></g>
+      <g id="buildingsLayer"></g>
+      <g id="pawnsLayer"></g>
+    </svg>
+  </div>
+
+  <script type="module">
+    import { PLAYER_PALETTES } from "./assets/data/palette.js";
+    import { BOARD_TILES_VN, INITIAL_DEMO_PLAYERS } from "./assets/data/board-map-vn.js";
+    import { createIsoContext } from "./assets/engine/iso-projection.js";
+    import { mountBackgroundTheme } from "./assets/backgrounds/index.js";
+    import { loadCharacterSvgMarkup, mountCharacterAvatar } from "./assets/characters/index.js";
+    import { renderBoardWorld } from "./assets/tiles/board-surface.js";
+
+    const iso = createIsoContext();
+    const tiles = BOARD_TILES_VN;
+    const players = INITIAL_DEMO_PLAYERS.map(p => ({ ...p }));
+
+    const worldSvg = document.getElementById("worldSvg");
+    const bgLayer = document.getElementById("bgLayer");
+    const boardLayer = document.getElementById("boardLayer");
+    const buildingsLayer = document.getElementById("buildingsLayer");
+    const pawnsLayer = document.getElementById("pawnsLayer");
+    const tooltip = document.getElementById("tileTooltip");
+    const liarCard = document.getElementById("liarCard");
+    const btnSkinVN = document.getElementById("btnSkinVN");
+    const btnSkinModern = document.getElementById("btnSkinModern");
+    const btnModeLiar = document.getElementById("btnModeLiar");
+    const btnModeClean = document.getElementById("btnModeClean");
+    const btnZoomDemo = document.getElementById("btnZoomDemo");
+
+    let currentSkin = "vn";
+    let zoomStage = 0;
+    const pawnNodes = {};
+
+    const ZOOM_VIEWS = [
+      { vb: "0 0 1600 900", msg: "Bộ nhà Việt Nam (đổi qua lại với Hiện đại ở đỉnh trên) · Bấm kính lúp để soi từng góc bàn hoặc mở Kho Asset" },
+      { vb: "445 435 675 335", msg: "Cận cảnh 1/2: Nhà Việt Nam cấp 2–4 · Xuất phát · Thuế · Cơ hội (bấm kính lúp lần nữa để soi Hội chợ & Bến tàu)" },
+      { vb: "620 45 830 475", msg: "Cận cảnh 2/2: Hội chợ phố cổ & Bến tàu 3D có cầu gỗ và tàu nhả khói (bấm kính lúp lần nữa để về toàn cảnh)" }
+    ];
+
+    function renderBoard() {
+      renderBoardWorld(iso, { boardLayer, buildingsLayer }, tiles, {
+        skinId: currentSkin,
+        onTileHover: (tile) => {
+          const ownText = tile.owner !== null && tile.owner !== undefined
+            ? `Chủ: ${PLAYER_PALETTES[tile.owner].label}`
+            : "Đất trống";
+          const tierText = tile.tier ? ` · Cấp ${tile.tier === 4 ? "Khách sạn" : tile.tier}` : "";
+          const skinText = currentSkin === "vn" ? "Việt Nam" : "Hiện đại";
+          tooltip.textContent = `Ô #${String(tile.id).padStart(2, "0")} · ${tile.name}${tile.rent ? " · " + tile.rent : ""} · ${
+            tile.type === "city" || tile.type === "resort" ? `${ownText}${tierText} (${skinText})` : "Ô đặc biệt"
+          }`;
+        }
+      });
+    }
+
+    function getPawnCoords(tileId) {
+      const b = iso.getTileBounds(tileId);
+      const t = tiles[tileId];
+      let u = (b.u0 + b.u1) / 2, v = (b.v0 + b.v1) / 2;
+      if (t.tier > 0) {
+        if (b.side === "tr") v = b.v1 - 0.50;
+        if (b.side === "tl") u = b.u1 - 0.50;
+        if (b.side === "br") u = b.u0 + 0.84;
+        if (b.side === "bl") v = b.v0 + 0.84;
+      }
+      return iso.iso(u, v);
+    }
+
+    async function mountCharactersAndPawns() {
+      await Promise.all(players.map(async (p) => {
+        await mountCharacterAvatar(document.getElementById("hudAv-" + p.key), p.key);
+        const { inner } = await loadCharacterSvgMarkup(p.key);
+        const [px, py] = getPawnCoords(p.tile);
+        const outer = iso.el("g", {
+          id: "boardPawn-" + p.id,
+          class: "pawn-char",
+          transform: `translate(${px.toFixed(1)}, ${(py - 2).toFixed(1)})`,
+          style: "transition: transform 0.36s cubic-bezier(0.32, 1.35, 0.62, 1);"
+        }, pawnsLayer);
+        iso.el("ellipse", {
+          cx: "0", cy: "4", rx: "18", ry: "9",
+          fill: "rgba(255,255,255,0.88)", stroke: p.color, "stroke-width": "3.2"
+        }, outer);
+        const body = iso.el("g", { class: "pawn-body" }, outer);
+        const innerWrap = iso.el("g", {
+          transform: `translate(${(-138 * p.scale).toFixed(1)}, ${(-318 * p.scale).toFixed(1)}) scale(${p.scale})`
+        }, body);
+        innerWrap.innerHTML = inner;
+        pawnNodes[p.id] = outer;
+      }));
+    }
+
+    // =========================================================================
+    // DICE & INTERACTIVE DEMO CONTROLS
+    // =========================================================================
+    const PIP_MAP = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+    function renderDie(id, val) {
+      const box = document.getElementById(id);
+      box.innerHTML = "";
+      for (let i = 0; i < 9; i++) {
+        const d = document.createElement("span");
+        d.className = "pip" + (PIP_MAP[val].includes(i) ? " on" : "");
+        box.appendChild(d);
+      }
+    }
+    renderDie("die1", 2);
+    renderDie("die2", 3);
+
+    function setSkin(skin) {
+      currentSkin = skin;
+      btnSkinVN.classList.toggle("active", skin === "vn");
+      btnSkinModern.classList.toggle("active", skin === "modern");
+      renderBoard();
+      tooltip.textContent = skin === "vn"
+        ? "Đang xem Bộ nhà Việt Nam (nhà ngói · nhà ống mái hiên sọc · nhà Hội An đèn lồng đỏ · Khách sạn Đông Dương)"
+        : "Đang xem Bộ nhà Hiện đại (lựa chọn kiến trúc thứ 2 đã lưu — bấm nút trên để so sánh trực tiếp)";
+    }
+
+    function setViewMode(mode) {
+      btnModeLiar.classList.toggle("active", mode === "liar");
+      btnModeClean.classList.toggle("active", mode === "clean");
+      liarCard.classList.toggle("hidden", mode === "clean");
+    }
+
+    function applyZoom(stage) {
+      zoomStage = stage % ZOOM_VIEWS.length;
+      const on = zoomStage > 0;
+      btnZoomDemo.classList.toggle("active", on);
+      worldSvg.setAttribute("viewBox", ZOOM_VIEWS[zoomStage].vb);
+      document.getElementById("dicePillar").classList.toggle("hidden", on);
+      if (on) liarCard.classList.add("hidden");
+      tooltip.textContent = ZOOM_VIEWS[zoomStage].msg;
+    }
+
+    btnSkinVN.addEventListener("click", () => setSkin("vn"));
+    btnSkinModern.addEventListener("click", () => setSkin("modern"));
+    btnModeLiar.addEventListener("click", () => setViewMode("liar"));
+    btnModeClean.addEventListener("click", () => setViewMode("clean"));
+    btnZoomDemo.addEventListener("click", () => applyZoom(zoomStage + 1));
+
+    document.getElementById("btnCardsDemo").addEventListener("click", () => {
+      tooltip.textContent = "Đang giữ 2 thẻ Cơ hội: [Vé về bờ] · [Lá chắn bảo vệ]";
+    });
+
+    let activePlayerIdx = 0, isRolling = false;
+    function hopPlayer(pIdx, steps) {
+      const p = players[pIdx], node = pawnNodes[pIdx];
+      if (!node) return;
+      node.classList.add("pawn-hopping");
+      let left = steps;
+      function nextStep() {
+        if (left <= 0) {
+          node.classList.remove("pawn-hopping");
+          tooltip.textContent = `${p.name} dừng tại ô #${p.tile} · ${tiles[p.tile].name}`;
+          isRolling = false;
+          return;
+        }
+        p.tile = (p.tile + 1) % 32;
+        const [px, py] = getPawnCoords(p.tile);
+        node.setAttribute("transform", `translate(${px.toFixed(1)}, ${(py - 2).toFixed(1)})`);
+        left--;
+        setTimeout(nextStep, 280);
+      }
+      nextStep();
+    }
+
+    document.getElementById("btnRollTest").addEventListener("click", () => {
+      if (isRolling) return;
+      isRolling = true;
+      if (zoomStage > 0) applyZoom(0);
+      setViewMode("clean");
+      const d1 = document.getElementById("die1"), d2 = document.getElementById("die2");
+      d1.classList.add("rolling"); d2.classList.add("rolling");
+      const v1 = 1 + Math.floor(Math.random() * 6), v2 = 1 + Math.floor(Math.random() * 6), sum = v1 + v2;
+      setTimeout(() => {
+        d1.classList.remove("rolling"); d2.classList.remove("rolling");
+        renderDie("die1", v1); renderDie("die2", v2);
+        document.getElementById("diceTotalBadge").textContent = sum;
+        document.querySelectorAll(".player-tag").forEach((c, i) => c.classList.toggle("active-turn", i === activePlayerIdx));
+        hopPlayer(activePlayerIdx, sum);
+        activePlayerIdx = (activePlayerIdx + 1) % players.length;
+      }, 420);
+    });
+
+    document.getElementById("btnSkipDemo").addEventListener("click", () => {
+      tooltip.textContent = "Thuyền Trưởng chọn SKIP → Cô Ba đi 4 bước tới Vũng Tàu, giữ kín số thật!";
+      hopPlayer(0, 4);
+    });
+    document.getElementById("btnLiarDemo").addEventListener("click", () => {
+      tooltip.textContent = "Thuyền Trưởng bấm LIAR! → Lật số thật (5): Bắt trúng! Được chọn 4, 5 hoặc 7 bước cho Cô Ba!";
+    });
+
+    // =========================================================================
+    // BOOTSTRAP MODULAR SCENE
+    // =========================================================================
+    async function init() {
+      await mountBackgroundTheme(bgLayer, "city-rooftop");
+      renderBoard();
+      await mountCharactersAndPawns();
+
+      const qp = new URLSearchParams(window.location.search);
+      if (qp.get("skin") === "modern") setSkin("modern");
+      if (qp.get("mode") === "liar") setViewMode("liar");
+      if (qp.get("zoom") === "1") applyZoom(1);
+      if (qp.get("zoom") === "2") applyZoom(2);
+    }
+
+    init().catch((err) => {
+      console.error("MonoBar scene bootstrap failed:", err);
+      tooltip.textContent = "Lỗi tải asset (hãy mở qua http://localhost:4173/board-demo.html thay vì file://): " + err.message;
+    });
+  </script>
+</body>
+</html>

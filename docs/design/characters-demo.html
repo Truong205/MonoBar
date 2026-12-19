@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonoBar · Bộ 4 Nhân Vật Flat Vector (Vàng · Xanh Lá · Xanh Nước · Đỏ)</title>
+  <style>
+    :root {
+      --surface: #ffffff;
+      --card-border: #e2d7c4;
+      --ink: #1a2730;
+      --muted: #586b78;
+      --p-yellow: #e5a317;
+      --p-green: #229e56;
+      --p-blue: #2279c4;
+      --p-red: #dc3c2e;
+      --shadow: 0 12px 28px rgba(20, 42, 54, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #dff0ef 0%, #f4efe6 42%, #ece7dc 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    body.grayscale-mode .stage-figure,
+    body.grayscale-mode .avatar-inset,
+    body.grayscale-mode .board-preview {
+      filter: grayscale(100%);
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d7e2df;
+      border-radius: 18px;
+      padding: 15px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-dots {
+      display: grid;
+      grid-template-columns: repeat(2, 14px);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .brand-dots span { width: 14px; height: 14px; border-radius: 4px; display: block; }
+    .brand-dots .d-y { background: var(--p-yellow); }
+    .brand-dots .d-g { background: var(--p-green); }
+    .brand-dots .d-b { background: var(--p-blue); }
+    .brand-dots .d-r { background: var(--p-red); }
+
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .global-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #d3ddd9;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: #f2f8f7; border-color: #9ec5c0; }
+    .btn:active { transform: translateY(1px); }
+    .btn.active { background: #177c72; border-color: #177c72; color: #fff; }
+    .btn.danger.active { background: var(--p-red); border-color: var(--p-red); color: #fff; }
+    .btn.toggle-on { background: #1f3340; border-color: #1f3340; color: #fff; }
+
+    /* 2x2 Character Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .char-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      color: #fff;
+    }
+    .card-head.c-yellow { background: #b57c0d; }
+    .card-head.c-green { background: #187a42; }
+    .card-head.c-blue { background: #195f9c; }
+    .card-head.c-red { background: #b32d21; }
+
+    .card-title { display: flex; align-items: center; gap: 9px; }
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      flex-shrink: 0;
+    }
+    .card-title h2 { margin: 0; font-size: 15.5px; font-weight: 700; }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .stage-wrap {
+      position: relative;
+      background: #f6f0e4;
+      height: 368px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .stage-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(155, 138, 110, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(155, 138, 110, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .stage-figure {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-figure.pawn-scale { transform: scale(0.36); }
+
+    .char-svg {
+      width: 262px;
+      height: 338px;
+      overflow: visible;
+      display: block;
+    }
+
+    .avatar-inset {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 4;
+      width: 86px;
+      height: 86px;
+      border-radius: 15px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(20, 35, 45, 0.18);
+      overflow: hidden;
+    }
+
+    .bg-yellow { background: #FFF2C6; box-shadow: inset 0 0 0 3px var(--p-yellow), 0 8px 18px rgba(20, 35, 45, 0.18); }
+    .bg-green { background: #DAF5E4; box-shadow: inset 0 0 0 3px var(--p-green), 0 8px 18px rgba(20, 35, 45, 0.18); }
+    .bg-blue { background: #D9ECFF; box-shadow: inset 0 0 0 3px var(--p-blue), 0 8px 18px rgba(20, 35, 45, 0.18); }
+    .bg-red { background: #FFE0DC; box-shadow: inset 0 0 0 3px var(--p-red), 0 8px 18px rgba(20, 35, 45, 0.18); }
+    .avatar-inset svg { width: 100%; height: 100%; display: block; }
+
+    .player-pill {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      z-index: 4;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #dfd5c2;
+      color: #344752;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      z-index: 5;
+      background: #ffffff;
+      border: 2px solid #1e2d38;
+      border-radius: 12px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e2d38;
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .speech-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+    .speech-bubble.liar { background: var(--p-red); border-color: #8f1f16; color: #fff; }
+
+    .card-body {
+      padding: 13px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta-note { font-size: 12.5px; line-height: 1.48; color: var(--muted); margin: 0; }
+
+    body.show-rig .rig-part {
+      filter: drop-shadow(0 0 1.4px rgba(217, 60, 46, 0.85));
+    }
+
+    /* 4-Player Board Section */
+    .board-section {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 { margin: 0; font-size: 16px; }
+    .section-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .hud-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .hud-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: #faf7f0;
+      border: 2px solid #e4dac7;
+    }
+    .hud-player.p-y { border-color: var(--p-yellow); }
+    .hud-player.p-g { border-color: var(--p-green); }
+    .hud-player.p-b { border-color: var(--p-blue); }
+    .hud-player.p-r { border-color: var(--p-red); }
+
+    .hud-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+    .hud-av svg { width: 100%; height: 100%; display: block; }
+    .hud-info strong { display: block; font-size: 13px; }
+    .hud-info span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .board-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8.2;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #46aab4;
+      border: 1px solid #c5dbd8;
+    }
+
+    .board-bg-svg { width: 100%; height: 100%; display: block; }
+
+    .board-pawn {
+      position: absolute;
+      width: 8.6%;
+      aspect-ratio: 276 / 356;
+      transform: translate(-50%, -84%);
+      transition: left 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), top 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+      filter: drop-shadow(0 6px 4px rgba(18, 35, 42, 0.3));
+    }
+
+    .board-pawn svg { width: 100%; height: 100%; overflow: visible; }
+
+    .pawn-ring {
+      position: absolute;
+      left: 50%;
+      bottom: 4%;
+      width: 70%;
+      height: 17%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border: 3.5px solid #fff;
+      background: rgba(255, 255, 255, 0.8);
+      z-index: -1;
+    }
+    .pawn-ring.r-yellow { border-color: var(--p-yellow); }
+    .pawn-ring.r-green { border-color: var(--p-green); }
+    .pawn-ring.r-blue { border-color: var(--p-blue); }
+    .pawn-ring.r-red { border-color: var(--p-red); }
+
+    /* ============================================================
+       LIGHT BUSINESS TOUR-STYLE SKELETAL ANIMATIONS
+       ============================================================ */
+    .anim-idle .part-shadow { transform-box: fill-box; transform-origin: center; animation: shadowIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-head { transform-box: fill-box; transform-origin: 50% 88%; animation: headIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armRightIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-arm-l { transform-box: fill-box; transform-origin: 82% 14%; animation: armLeftIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-wing-l { transform-box: fill-box; transform-origin: 95% 65%; animation: wingLeftIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-wing-r { transform-box: fill-box; transform-origin: 5% 65%; animation: wingRightIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-tail { transform-box: fill-box; transform-origin: 92% 76%; animation: tailIdle 2.1s ease-in-out infinite; }
+    .anim-idle .part-prop-float { transform-box: fill-box; transform-origin: center; animation: propFloat 2.1s ease-in-out infinite; }
+
+    .anim-hop .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyHop 0.62s cubic-bezier(0.32, 0.04, 0.25, 1) infinite; }
+    .anim-hop .part-shadow { transform-box: fill-box; transform-origin: center; animation: shadowHop 0.62s ease-in-out infinite; }
+    .anim-hop .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armHopR 0.62s ease-in-out infinite; }
+    .anim-hop .part-arm-l { transform-box: fill-box; transform-origin: 82% 14%; animation: armHopL 0.62s ease-in-out infinite; }
+    .anim-hop .part-wing-l { transform-box: fill-box; transform-origin: 95% 65%; animation: wingFlapL 0.62s ease-in-out infinite; }
+    .anim-hop .part-wing-r { transform-box: fill-box; transform-origin: 5% 65%; animation: wingFlapR 0.62s ease-in-out infinite; }
+
+    .anim-bluff .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyBluff 1.6s ease-in-out infinite; }
+    .anim-bluff .part-head { transform-box: fill-box; transform-origin: 50% 88%; animation: headBluff 1.6s ease-in-out infinite; }
+    .anim-bluff .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armBluff 1.6s ease-in-out infinite; }
+    .anim-bluff .part-glasses { transform-box: fill-box; transform-origin: center; animation: glassesTilt 1.6s ease-in-out infinite; }
+    .anim-bluff .part-prop-float { transform-box: fill-box; transform-origin: center; animation: propSpin 1.6s ease-in-out infinite; }
+
+    .anim-liar .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyLiar 0.55s ease-in-out infinite; }
+    .anim-liar .part-head { transform-box: fill-box; transform-origin: 50% 88%; animation: headLiar 0.55s ease-in-out infinite; }
+    .anim-liar .part-glasses { transform-box: fill-box; transform-origin: center; animation: glassesDrop 0.55s ease-in-out infinite; }
+    .anim-liar .part-hat { transform-box: fill-box; transform-origin: center; animation: hatPop 0.55s ease-in-out infinite; }
+    .anim-liar .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armShockR 0.55s ease-in-out infinite; }
+
+    .anim-win .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyWin 0.9s ease-in-out infinite; }
+    .anim-win .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armWinR 0.9s ease-in-out infinite; }
+    .anim-win .part-arm-l { transform-box: fill-box; transform-origin: 82% 14%; animation: armWinL 0.9s ease-in-out infinite; }
+    .anim-win .part-wing-l { transform-box: fill-box; transform-origin: 95% 65%; animation: wingFlapL 0.45s ease-in-out infinite; }
+    .anim-win .part-wing-r { transform-box: fill-box; transform-origin: 5% 65%; animation: wingFlapR 0.45s ease-in-out infinite; }
+
+    .expr-bluff, .expr-liar, .expr-win { display: none; }
+    .anim-bluff .expr-normal { display: none; }
+    .anim-bluff .expr-bluff { display: inline; }
+    .anim-liar .expr-normal { display: none; }
+    .anim-liar .expr-liar { display: inline; }
+    .anim-win .expr-normal { display: none; }
+    .anim-win .expr-win { display: inline; }
+
+    @keyframes bodyIdle { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.015); } }
+    @keyframes shadowIdle { 0%, 100% { transform: scaleX(1); opacity: 0.22; } 50% { transform: scaleX(0.95); opacity: 0.17; } }
+    @keyframes headIdle { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-1.2px); } }
+    @keyframes armRightIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+    @keyframes armLeftIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+    @keyframes wingLeftIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
+    @keyframes wingRightIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+    @keyframes tailIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+    @keyframes propFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+
+    @keyframes bodyHop {
+      0%, 100% { transform: translateY(0) scale(1.05, 0.94); }
+      45% { transform: translateY(-26px) scale(0.96, 1.05) rotate(-3deg); }
+      75% { transform: translateY(-10px) scale(0.99, 1.02) rotate(2deg); }
+    }
+    @keyframes shadowHop { 0%, 100% { transform: scale(1.04); opacity: 0.25; } 45% { transform: scale(0.68); opacity: 0.12; } }
+    @keyframes armHopR { 0%, 100% { transform: rotate(4deg); } 45% { transform: rotate(-18deg); } }
+    @keyframes armHopL { 0%, 100% { transform: rotate(-3deg); } 45% { transform: rotate(15deg); } }
+    @keyframes wingFlapL { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-22deg); } }
+    @keyframes wingFlapR { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(22deg); } }
+
+    @keyframes bodyBluff { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-2.5deg) translateY(-2px); } }
+    @keyframes headBluff { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-5deg) translateX(-2px); } 75% { transform: rotate(4deg) translateX(1px); } }
+    @keyframes armBluff { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-15deg); } 65% { transform: rotate(-4deg); } }
+    @keyframes glassesTilt { 0%, 100% { transform: translateY(0) rotate(0deg); } 45% { transform: translateY(4px) rotate(-4deg); } }
+    @keyframes propSpin { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-15deg); } }
+
+    @keyframes bodyLiar {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-4deg) scaleY(0.96); }
+      50% { transform: translateX(5px) rotate(4deg) scaleY(1.02); }
+      75% { transform: translateX(-4px) rotate(-2deg); }
+    }
+    @keyframes headLiar { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-7deg) translateY(-4px); } 70% { transform: rotate(6deg); } }
+    @keyframes glassesDrop { 0%, 100% { transform: translateY(9px) rotate(-8deg); } 50% { transform: translateY(12px) rotate(5deg); } }
+    @keyframes hatPop { 0%, 100% { transform: translateY(-10px) rotate(-8deg); } 50% { transform: translateY(-16px) rotate(6deg); } }
+    @keyframes armShockR { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(-28deg); } }
+
+    @keyframes bodyWin {
+      0%, 100% { transform: translateY(0) scale(1.04, 0.96); }
+      40% { transform: translateY(-20px) scale(0.97, 1.04); }
+      70% { transform: translateY(-6px) rotate(3deg); }
+    }
+    @keyframes armWinR { 0%, 100% { transform: rotate(-12deg); } 40% { transform: rotate(-30deg); } }
+    @keyframes armWinL { 0%, 100% { transform: rotate(8deg); } 40% { transform: rotate(24deg); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-dots" aria-hidden="true">
+          <span class="d-y"></span><span class="d-g"></span>
+          <span class="d-b"></span><span class="d-r"></span>
+        </div>
+        <div>
+          <h1>MonoBar · Bộ 4 Nhân Vật Flat Vector (Ván 4 Người Chơi)</h1>
+          <p>4 màu riêng biệt (Vàng · Xanh lá · Xanh nước · Đỏ) · 4 dáng silhouette không trùng · Không viền & không shader AI</p>
+        </div>
+      </div>
+
+      <div class="global-controls">
+        <button class="btn active" data-global-anim="idle">Đứng thở</button>
+        <button class="btn" data-global-anim="hop">Nhảy ô</button>
+        <button class="btn" data-global-anim="bluff">Khai gian</button>
+        <button class="btn danger" data-global-anim="liar">Bị bắt Liar!</button>
+        <button class="btn" data-global-anim="win">Ăn mừng</button>
+        <button class="btn" id="btnScale">Cỡ quân cờ</button>
+        <button class="btn" id="btnGray">Thử đen trắng</button>
+        <button class="btn" id="btnRig">Xem lớp tách</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- ==================== 01 · VÀNG: CÔ BA PHỐ CỔ (RECOLORED GOLD/YELLOW) ==================== -->
+      <section class="char-card">
+        <div class="card-head c-yellow">
+          <div class="card-title">
+            <span class="color-dot" style="background:#FFD24D;"></span>
+            <h2>01 · Cô Ba Phố Cổ (Đổi sang Vàng)</h2>
+          </div>
+          <span class="badge">P1 · Vàng</span>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="player-pill">Màu Vàng · Nhóm Người</div>
+          <div class="speech-bubble" id="bubble-tycoon">Khai 4 bước nhé...</div>
+
+          <div class="stage-figure" id="fig-tycoon">
+            <svg class="char-svg anim-idle" id="svg-tycoon" viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Cô Ba Phố Cổ màu Vàng">
+              <ellipse class="part-shadow" cx="138" cy="324" rx="50" ry="12" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Back Ao Dai Flap (Deep Amber Gold) -->
+                <path d="M107,198 L169,198 L179,264 Q156,258 138,259 Q120,258 97,264 Z" fill="#B57B0C" />
+
+                <!-- Left Arm + Warm Brown Briefcase -->
+                <g class="part-arm-l rig-part">
+                  <path d="M108,147 L93,152 L78,208 L92,211 L107,168 Z" fill="#CC8E12" />
+                  <path d="M108,147 L100,150 L85,209 L92,211 L107,168 Z" fill="#F2B824" />
+                  <polygon points="77,205 93,209 91,216 75,212" fill="#FFF8E6" />
+                  <path d="M77,212 L89,215 L86,229 L76,227 L73,218 Z" fill="#E8AE8A" />
+                  <g transform="translate(42, 224)">
+                    <path d="M24,1 L44,3 L44,11 L39,11 L39,7 L29,6 L29,10 L24,10 Z" fill="#593518" />
+                    <polygon points="6,11 16,9 16,50 6,54" fill="#70441F" />
+                    <polygon points="16,9 61,14 61,55 16,50" fill="#9A612E" />
+                    <polygon points="16,9 61,14 61,28 16,23" fill="#B57840" />
+                    <polygon points="16,23 61,28 61,31 16,26" fill="#784820" />
+                    <polygon points="34,22 43,23 43,31 34,30" fill="#FFD34D" />
+                    <polygon points="34,28 43,29 43,31 34,30" fill="#D19412" />
+                  </g>
+                </g>
+
+                <!-- Wide-Leg Cream Trousers + Golden Amber Heels -->
+                <g class="part-legs rig-part">
+                  <path d="M111,216 L138,216 L131,306 L102,306 Z" fill="#EAE0C8" />
+                  <path d="M111,216 L124,216 L118,306 L102,306 Z" fill="#FFF8E8" />
+                  <path d="M137,216 L165,216 L174,308 L141,308 Z" fill="#FFF8E8" />
+                  <path d="M153,216 L165,216 L174,308 L158,308 Z" fill="#E3D7BC" />
+                  <!-- Golden-Amber Heels -->
+                  <path d="M106,306 L128,306 L129,314 L118,323 L96,323 Q96,314 106,306 Z" fill="#B57B0C" />
+                  <path d="M106,306 L117,306 L113,323 L96,323 Q96,314 106,306 Z" fill="#E6A317" />
+                  <polygon points="124,310 129,310 129,323 124,323" fill="#825505" />
+
+                  <path d="M145,308 L169,308 L182,321 L178,326 L146,326 L144,316 Z" fill="#E6A317" />
+                  <path d="M161,308 L169,308 L182,321 L178,326 L163,326 Z" fill="#B57B0C" />
+                  <polygon points="145,314 150,314 150,326 145,326" fill="#825505" />
+                </g>
+
+                <!-- Torso: Regal Golden-Yellow Ao Dai Blazer -->
+                <g class="part-torso rig-part">
+                  <path d="M124,133 L152,133 L155,196 L121,196 Z" fill="#FFF8E8" />
+                  <path d="M138,133 L152,133 L155,196 L138,196 Z" fill="#EDE3CA" />
+                  <path d="M126,127 Q138,130 150,127 L152,137 Q138,140 124,137 Z" fill="#FFF8E8" />
+                  <!-- Golden Blazer Left & Right -->
+                  <path d="M104,142 Q116,136 129,136 L136,184 L131,222 L100,213 Q106,180 104,142 Z" fill="#F2B824" />
+                  <path d="M104,142 Q116,136 129,136 L125,155 L103,157 Z" fill="#FFD354" />
+                  <path d="M172,142 Q160,136 147,136 L138,184 L143,224 L176,215 Q170,180 172,142 Z" fill="#D99B14" />
+                  <path d="M172,142 Q160,136 147,136 L149,157 L172,157 Z" fill="#F2B824" />
+                  <!-- Sharp Lapels -->
+                  <polygon points="129,136 118,153 127,159 122,166 138,185" fill="#FFD354" />
+                  <polygon points="147,136 158,153 149,159 154,166 138,185" fill="#C4890E" />
+                  <!-- Front Golden Ao Dai Flap -->
+                  <path d="M120,204 L158,204 L165,274 L114,274 Z" fill="#F2B824" />
+                  <path d="M141,204 L158,204 L165,274 L143,274 Z" fill="#D99B14" />
+                  <polygon points="135,187 141,187 142,193 134,193" fill="#4A3418" />
+                  <!-- Dark Espresso-Brown Crossbody Bag (keeps Yellow dominant!) -->
+                  <polygon points="116,139 122,138 171,210 165,213" fill="#4A3418" />
+                  <polygon points="158,204 183,200 187,230 161,234" fill="#614420" />
+                  <polygon points="158,204 183,200 185,213 159,217" fill="#7A572B" />
+                  <polygon points="178,201 183,200 187,230 182,231" fill="#3D2B14" />
+                  <polygon points="169,213 175,212 176,219 170,220" fill="#FFD354" />
+                </g>
+
+                <!-- Right Arm + Golden-Amber Pleated Fan -->
+                <g class="part-arm-r rig-part">
+                  <path d="M168,146 L181,144 L193,182 L180,187 Z" fill="#D99B14" />
+                  <path d="M180,187 L193,182 L214,150 L204,143 Z" fill="#F2B824" />
+                  <polygon points="201,146 214,153 218,147 205,140" fill="#FFF8E8" />
+                  <path d="M206,140 L218,146 L223,134 L213,127 Z" fill="#F5C6A5" />
+                  <g transform="translate(215, 130)">
+                    <polygon points="-2,4 2,4 4,24 -4,24" fill="#D99B14" />
+                    <polygon points="-2,4 2,4 2,10 -2,10" fill="#4A3418" />
+                    <polygon points="0,4 -4,-48 13,-46" fill="#E6A317" />
+                    <polygon points="0,4 13,-46 29,-38" fill="#FFD354" />
+                    <polygon points="0,4 29,-38 41,-24" fill="#CC8A10" />
+                    <polygon points="0,4 -4,-48 0,-48 3,4" fill="#4A3418" />
+                    <polygon points="0,4 38,-27 41,-24 2,5" fill="#4A3418" />
+                    <circle cx="0" cy="4" r="3" fill="#4A3418" />
+                  </g>
+                </g>
+
+                <!-- Head & Sleek Bob Hair -->
+                <g class="part-head rig-part">
+                  <path d="M131,117 L145,117 L146,134 L130,134 Z" fill="#E3A580" />
+                  <path d="M131,117 L145,117 L145,125 Q138,128 131,124 Z" fill="#D4926B" />
+                  <path d="M97,76 Q98,42 138,39 Q177,41 180,76 L183,115 Q168,128 138,126 Q106,126 95,112 Z" fill="#161C22" />
+                  <path d="M104,84 Q99,86 101,96 Q103,100 108,98 Z" fill="#E3A580" />
+                  <path d="M170,84 Q175,86 173,96 Q171,100 166,98 Z" fill="#E8AE8A" />
+                  <path d="M108,64 Q138,56 168,64 L169,94 Q167,112 142,124 Q138,126 134,124 Q110,112 107,94 Z" fill="#F5C6A5" />
+                  <path d="M149,61 L168,64 L169,94 Q167,112 142,124 L139,125 Q152,110 151,88 Z" fill="#E8AE8A" />
+                  <path d="M111,96 L123,97 L120,103 L112,102 Z" fill="#EC9A86" opacity="0.62" />
+                  <path d="M153,96 L164,95 L162,102 L154,102 Z" fill="#E38E79" opacity="0.52" />
+                  <polygon points="141,82 146,96 138,97" fill="#D99672" />
+
+                  <g class="expr-normal">
+                    <path d="M115,82 Q123,77 131,82 Q129,89 122,89 Q116,89 115,82 Z" fill="#FFFFFF" />
+                    <circle cx="124" cy="84" r="4.2" fill="#1B232B" />
+                    <circle cx="125.5" cy="82.5" r="1.4" fill="#FFFFFF" />
+                    <path d="M112,80 Q122,74 132,80 L132,83 Q122,78 114,83 Z" fill="#161C22" />
+                    <path d="M148,82 Q156,77 164,82 Q162,89 155,89 Q149,89 148,82 Z" fill="#FFFFFF" />
+                    <circle cx="155" cy="84" r="4.2" fill="#1B232B" />
+                    <circle cx="156.5" cy="82.5" r="1.4" fill="#FFFFFF" />
+                    <path d="M147,80 Q157,74 167,80 L165,83 Q157,78 147,83 Z" fill="#161C22" />
+                    <path d="M113,72 Q123,66 133,71 L132,74 Q123,70 114,75 Z" fill="#161C22" />
+                    <path d="M147,73 Q156,71 165,75 L164,78 Q156,75 147,76 Z" fill="#161C22" />
+                    <path d="M128,108 Q139,110 150,104 Q147,111 137,112 Q131,112 128,108 Z" fill="#C94B2B" />
+                  </g>
+                  <g class="expr-bluff">
+                    <path d="M115,84 L131,82 L130,87 L117,87 Z" fill="#FFFFFF" />
+                    <circle cx="126" cy="85" r="3" fill="#1B232B" />
+                    <path d="M112,81 L132,80 L132,84 L113,84 Z" fill="#161C22" />
+                    <path d="M148,82 L164,84 L162,87 L148,87 Z" fill="#FFFFFF" />
+                    <circle cx="158" cy="85" r="3" fill="#1B232B" />
+                    <path d="M147,80 L166,82 L165,85 L147,84 Z" fill="#161C22" />
+                    <polygon points="114,73 132,76 131,79 114,76" fill="#161C22" />
+                    <polygon points="147,76 165,71 166,75 148,79" fill="#161C22" />
+                    <path d="M127,109 Q141,109 152,102 Q150,108 136,112 Z" fill="#C94B2B" />
+                  </g>
+                  <g class="expr-liar">
+                    <ellipse cx="123" cy="84" rx="8" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="123" cy="84" r="3.2" fill="#1B232B" />
+                    <ellipse cx="156" cy="84" rx="8" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="156" cy="84" r="3.2" fill="#1B232B" />
+                    <polygon points="114,70 130,74 129,77 113,73" fill="#161C22" />
+                    <polygon points="149,74 165,70 166,73 150,77" fill="#161C22" />
+                    <ellipse cx="139" cy="110" rx="6" ry="6.5" fill="#9E251B" />
+                    <polygon points="135,105 143,105 143,108 135,108" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-win">
+                    <path d="M115,85 Q123,76 131,85 L128,87 Q123,81 118,87 Z" fill="#161C22" />
+                    <path d="M148,85 Q156,76 164,85 L161,87 Q156,81 151,87 Z" fill="#161C22" />
+                    <path d="M113,71 Q123,66 133,70 L132,73 Q123,70 114,74 Z" fill="#161C22" />
+                    <path d="M147,70 Q157,66 167,71 L166,74 Q157,70 148,73 Z" fill="#161C22" />
+                    <path d="M126,104 L152,104 Q150,115 139,116 Q128,115 126,104 Z" fill="#C94B2B" />
+                    <polygon points="129,105 149,105 148,109 130,109" fill="#FFFFFF" />
+                  </g>
+
+                  <path d="M97,76 Q102,42 138,38 Q174,38 179,72 L169,78 Q161,60 150,58 Q131,66 108,82 Z" fill="#232B34" />
+                  <path d="M112,50 Q135,42 154,48 L150,55 Q134,50 116,57 Z" fill="#3B4857" />
+                  <path d="M97,74 L108,78 L108,112 Q99,113 94,106 Z" fill="#232B34" />
+                  <path d="M168,72 L179,71 L182,110 Q175,116 168,113 Z" fill="#1B2229" />
+                  <!-- Golden Apricot Blossom Pin -->
+                  <g transform="translate(110, 58) rotate(-18)">
+                    <polygon points="0,-10 5,-2 0,3 -5,-2" fill="#FFD354" />
+                    <polygon points="-10,-4 -2,-2 -1,4 -9,3" fill="#E6A317" />
+                    <polygon points="10,-4 2,-2 1,4 9,3" fill="#FFD354" />
+                    <polygon points="-4,2 4,2 2,7 -2,7" fill="#C4890E" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="avatar-inset bg-yellow" id="av-tycoon" title="Avatar P1 Vàng"></div>
+        </div>
+
+        <div class="card-body">
+          <div class="action-row" data-target="tycoon">
+            <button class="btn active" data-anim="idle">Đứng thở</button>
+            <button class="btn" data-anim="hop">Nhảy ô</button>
+            <button class="btn" data-anim="bluff">Khai gian</button>
+            <button class="btn danger" data-anim="liar">Bị bắt Liar!</button>
+            <button class="btn" data-anim="win">Ăn mừng</button>
+          </div>
+          <p class="meta-note"><strong>P1 · Vàng Hoàng Kim:</strong> Áo dài blazer vàng hoa mai + phụ kiện nâu trầm giúp sắc vàng nổi bật tuyệt đối, không bị nhầm với Rồng Đỏ.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 02 · XANH LÁ: ẾCH NÓN LÁ (NEW MASCOT) ==================== -->
+      <section class="char-card">
+        <div class="card-head c-green">
+          <div class="card-title">
+            <span class="color-dot" style="background:#53DB8B;"></span>
+            <h2>02 · Ếch Nón Lá (Model mới · Xanh lá)</h2>
+          </div>
+          <span class="badge">P2 · Xanh lá</span>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="player-pill">Màu Xanh lá · Nhóm Linh vật</div>
+          <div class="speech-bubble" id="bubble-frog">Ộp! Chắc kèo 6 bước!</div>
+
+          <div class="stage-figure" id="fig-frog">
+            <svg class="char-svg anim-idle" id="svg-frog" viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Ếch Nón Lá màu Xanh lá">
+              <ellipse class="part-shadow" cx="138" cy="324" rx="58" ry="13" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Sturdy Frog Legs & Webbed Feet -->
+                <g class="part-legs rig-part">
+                  <!-- Left Frog Leg -->
+                  <path d="M92,248 Q78,274 96,304 L124,304 Q122,276 126,252 Z" fill="#23A455" />
+                  <path d="M110,252 Q111,278 110,304 L124,304 Q122,276 126,252 Z" fill="#187E40" />
+                  <!-- Left Webbed Foot -->
+                  <path d="M74,316 L94,298 L126,302 L128,318 L111,314 L102,322 L92,314 Z" fill="#1E914B" />
+                  <polygon points="74,316 94,298 106,315" fill="#2DC067" />
+
+                  <!-- Right Frog Leg -->
+                  <path d="M150,252 Q154,278 152,304 L182,304 Q198,274 184,248 Z" fill="#187E40" />
+                  <path d="M150,252 Q154,278 152,304 L167,304 Q172,276 168,250 Z" fill="#23A455" />
+                  <!-- Right Webbed Foot -->
+                  <path d="M150,302 L182,298 L204,316 L186,314 L176,322 L166,314 L148,318 Z" fill="#187E40" />
+                  <polygon points="150,302 182,298 176,322 166,314 148,318" fill="#23A455" />
+                </g>
+
+                <!-- Left Arm (Resting cheekily on belly/hip) -->
+                <g class="part-arm-l rig-part">
+                  <path d="M98,180 Q68,200 76,226 L98,236 L106,223 L92,216 Q89,204 106,192 Z" fill="#23A455" />
+                  <path d="M98,180 Q68,200 76,226 L86,220 Q82,204 102,188 Z" fill="#46C775" />
+                  <polygon points="94,224 109,220 112,235 97,238" fill="#23A455" />
+                </g>
+
+                <!-- Plump Geometric Frog Torso + Green Silk Scarf & Gold Bow -->
+                <g class="part-torso rig-part">
+                  <!-- Main Emerald Body -->
+                  <path d="M96,162 Q138,148 180,162 Q196,214 182,256 Q162,278 138,278 Q114,278 94,256 Q80,214 96,162 Z" fill="#23A455" />
+                  <!-- Hard-edge right shadow -->
+                  <path d="M152,156 L180,162 Q196,214 182,256 Q166,276 146,278 Q164,230 152,156 Z" fill="#187E40" />
+                  <!-- Cream-Mint Belly -->
+                  <path d="M110,180 Q138,172 166,180 Q174,224 162,260 Q138,268 114,260 Q102,224 110,180 Z" fill="#E9F7DC" />
+                  <path d="M145,176 L166,180 Q174,224 162,260 L145,264 Z" fill="#CFE8BA" />
+                  <!-- Deep Forest Waist Sash -->
+                  <path d="M95,222 Q138,232 181,222 L180,238 Q138,248 96,238 Z" fill="#126132" />
+                  <polygon points="128,225 148,225 148,243 128,243" fill="#F2BE2B" />
+                  <polygon points="134,230 142,230 142,238 134,238" fill="#126132" />
+                  <!-- Crisp Gold-Trimmed Bowtie under chin -->
+                  <polygon points="138,172 117,162 115,180" fill="#F2BE2B" />
+                  <polygon points="138,172 159,162 161,180" fill="#D99B14" />
+                  <polygon points="133,167 143,167 144,177 132,177" fill="#FFF3C4" />
+                </g>
+
+                <!-- Right Arm (Holding Gleaming Gold Coin / Lotus Cane!) -->
+                <g class="part-arm-r rig-part">
+                  <path d="M174,178 L204,190 L220,156 L207,149 L195,174 L174,166 Z" fill="#187E40" />
+                  <path d="M204,190 L220,156 L212,152 L198,182 Z" fill="#23A455" />
+                  <!-- Frog Hand -->
+                  <path d="M206,149 L222,155 L226,141 L212,135 Z" fill="#23A455" />
+                  <!-- Floating Gold Lucky Coin (Nested translate!) -->
+                  <g transform="translate(220, 114)">
+                    <g class="part-prop-float">
+                      <!-- Coin thickness -->
+                      <ellipse cx="4" cy="2" rx="20" ry="20" fill="#C48610" />
+                      <!-- Coin front face -->
+                      <ellipse cx="0" cy="0" rx="20" ry="20" fill="#F5C332" />
+                      <path d="M0,-20 A20,20 0 0,1 0,20 L0,0 Z" fill="#E3A518" />
+                      <!-- Inner square hole (Vietnamese cổ tiền!) -->
+                      <rect x="-6" y="-6" width="12" height="12" fill="#F6F0E4" />
+                      <polygon points="-6,-6 6,-6 6,-3 -3,-3 -3,6 -6,6" fill="#B5780C" />
+                      <!-- Sharp highlight slash -->
+                      <polygon points="-13,-10 -8,-14 -4,-10 -9,-6" fill="#FFF5C4" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- EXPRESSIVE FROG HEAD + ICONIC TILTED VIETNAMESE NÓN LÁ -->
+                <g class="part-head rig-part">
+                  <!-- Wide Geometric Frog Face -->
+                  <path d="M84,126 Q84,96 138,94 Q192,96 192,126 Q192,164 138,168 Q84,164 84,126 Z" fill="#23A455" />
+                  <!-- Sunlit Upper Cheek Plane -->
+                  <path d="M88,116 Q138,96 188,116 L176,132 Q138,120 100,132 Z" fill="#46C775" />
+                  <!-- Right Face Shadow -->
+                  <path d="M154,96 Q192,100 192,126 Q192,160 144,168 Q166,144 154,96 Z" fill="#187E40" />
+                  <!-- Mint Chin / Throat Pouch -->
+                  <path d="M104,146 Q138,154 172,146 Q164,168 138,170 Q112,168 104,146 Z" fill="#E9F7DC" />
+                  <!-- Cute Geometric Blush Dots -->
+                  <polygon points="94,132 108,132 106,139 95,139" fill="#F29B7E" opacity="0.72" />
+                  <polygon points="168,132 182,132 181,139 170,139" fill="#E8886A" opacity="0.62" />
+
+                  <!-- Big Perched Frog Eye Bumps -->
+                  <circle cx="112" cy="96" r="20" fill="#23A455" />
+                  <circle cx="164" cy="96" r="20" fill="#1D8F49" />
+
+                  <!-- Frog Expressions -->
+                  <g class="expr-normal">
+                    <!-- Big Expressive Eyes -->
+                    <circle cx="112" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="115" cy="96" r="7" fill="#16221C" />
+                    <circle cx="117.5" cy="93" r="2.5" fill="#FFFFFF" />
+                    <!-- Cheeky half-lid -->
+                    <path d="M98,92 L126,88 L126,82 L98,82 Z" fill="#23A455" />
+
+                    <circle cx="164" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="166" cy="96" r="7" fill="#16221C" />
+                    <circle cx="168.5" cy="93" r="2.5" fill="#FFFFFF" />
+                    <path d="M150,88 L178,92 L178,82 L150,82 Z" fill="#1D8F49" />
+
+                    <!-- Wide Confident Frog Grin -->
+                    <path d="M104,134 Q138,148 174,131 L172,138 Q138,154 104,139 Z" fill="#114A27" />
+                  </g>
+
+                  <g class="expr-bluff">
+                    <circle cx="112" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="119" cy="97" r="6" fill="#16221C" />
+                    <polygon points="97,81 127,81 127,94 97,92" fill="#23A455" />
+
+                    <circle cx="164" cy="96" r="14" fill="#FFFFFF" />
+                    <circle cx="171" cy="97" r="6" fill="#16221C" />
+                    <polygon points="149,81 179,81 179,92 149,94" fill="#1D8F49" />
+
+                    <path d="M108,139 Q142,144 176,128 L174,134 Q142,150 108,143 Z" fill="#114A27" />
+                  </g>
+
+                  <g class="expr-liar">
+                    <circle cx="112" cy="96" r="16" fill="#FFFFFF" />
+                    <circle cx="112" cy="96" r="4" fill="#16221C" />
+                    <circle cx="164" cy="96" r="16" fill="#FFFFFF" />
+                    <circle cx="164" cy="96" r="4" fill="#16221C" />
+                    <!-- Shocked O mouth with tiny pink tongue -->
+                    <ellipse cx="138" cy="142" rx="18" ry="13" fill="#114A27" />
+                    <ellipse cx="138" cy="148" rx="11" ry="6" fill="#E86A5A" />
+                  </g>
+
+                  <g class="expr-win">
+                    <path d="M100,100 Q112,84 124,100 L120,103 Q112,91 104,103 Z" fill="#114A27" />
+                    <path d="M152,100 Q164,84 176,100 L172,103 Q164,91 156,103 Z" fill="#114A27" />
+                    <path d="M104,132 L172,132 Q166,154 138,155 Q110,154 104,132 Z" fill="#114A27" />
+                    <path d="M118,146 Q138,140 158,146 Q148,154 138,154 Q128,154 118,146 Z" fill="#E86A5A" />
+                  </g>
+
+                  <!-- ICONIC SHARP GEOMETRIC VIETNAMESE NÓN LÁ (Pops up on Liar!) -->
+                  <g class="part-hat rig-part">
+                    <!-- Underside shadow brim -->
+                    <ellipse cx="136" cy="78" rx="68" ry="11" fill="#BA8E45" />
+                    <!-- Conical Straw Hat Main Triangle -->
+                    <polygon points="136,24 68,78 204,78" fill="#EBD08A" />
+                    <!-- Hard-edge right shadow plane -->
+                    <polygon points="136,24 204,78 136,78" fill="#D4B263" />
+                    <!-- Clean geometric bamboo weave bands -->
+                    <polygon points="104,50 168,50 172,54 100,54" fill="#C49E4D" />
+                    <polygon points="84,65 188,65 192,69 80,69" fill="#C49E4D" />
+                    <!-- Green silk hat ribbon & tiny leaf accent -->
+                    <polygon points="122,36 150,36 153,41 119,41" fill="#1D8C48" />
+                    <polygon points="164,66 184,56 178,72" fill="#2DC067" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="avatar-inset bg-green" id="av-frog" title="Avatar P2 Xanh lá"></div>
+        </div>
+
+        <div class="card-body">
+          <div class="action-row" data-target="frog">
+            <button class="btn active" data-anim="idle">Đứng thở</button>
+            <button class="btn" data-anim="hop">Nhảy ô</button>
+            <button class="btn" data-anim="bluff">Khai gian</button>
+            <button class="btn danger" data-anim="liar">Bị bắt Liar!</button>
+            <button class="btn" data-anim="win">Ăn mừng</button>
+          </div>
+          <p class="meta-note"><strong>P2 · Xanh Lá:</strong> Dáng ếch thấp rộng + nón lá tam giác + đồng tiền cổ dễ nhận ra ngay cả ở chế độ đen trắng. Bấm <strong>Bị bắt Liar!</strong> để xem nón lá bật lên!</p>
+        </div>
+      </section>
+
+      <!-- ==================== 03 · XANH NƯỚC: THUYỀN TRƯỞNG BIỂN ĐÔNG (NEW HUMAN MALE) ==================== -->
+      <section class="char-card">
+        <div class="card-head c-blue">
+          <div class="card-title">
+            <span class="color-dot" style="background:#6CC0FF;"></span>
+            <h2>03 · Thuyền Trưởng Biển Đông (Model mới · Xanh nước)</h2>
+          </div>
+          <span class="badge">P3 · Xanh nước</span>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="player-pill">Màu Xanh nước · Nhóm Người</div>
+          <div class="speech-bubble" id="bubble-captain">Gió thuận rồi, đi 3 bước!</div>
+
+          <div class="stage-figure" id="fig-captain">
+            <svg class="char-svg anim-idle" id="svg-captain" viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Thuyền Trưởng Biển Đông màu Xanh nước">
+              <ellipse class="part-shadow" cx="138" cy="324" rx="52" ry="12" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Left Arm (Hand tucked confidently in jacket pocket) -->
+                <g class="part-arm-l rig-part">
+                  <path d="M103,148 L80,178 L96,216 L110,208 L97,181 L111,164 Z" fill="#2279C4" />
+                  <path d="M103,148 L80,178 L90,182 L111,164 Z" fill="#469CE6" />
+                  <polygon points="94,207 109,204 112,217 98,219" fill="#E8AE8A" />
+                </g>
+
+                <!-- Legs: Crisp Navy Sailor Trousers + Boat Shoes -->
+                <g class="part-legs rig-part">
+                  <!-- Left Leg -->
+                  <path d="M108,218 L136,218 L130,302 L102,302 Z" fill="#1C3959" />
+                  <path d="M108,218 L122,218 L116,302 L102,302 Z" fill="#274E78" />
+                  <!-- Rolled trouser cuff -->
+                  <polygon points="100,295 131,295 130,305 101,305" fill="#3B6FA3" />
+                  <!-- Right Leg -->
+                  <path d="M138,218 L168,218 L174,302 L144,302 Z" fill="#274E78" />
+                  <path d="M154,218 L168,218 L174,302 L159,302 Z" fill="#17304D" />
+                  <polygon points="143,295 175,295 174,305 144,305" fill="#2F5D8C" />
+                  <!-- Boat Shoes -->
+                  <path d="M103,305 L128,305 L129,319 L91,319 Q92,310 103,305 Z" fill="#7D4924" />
+                  <polygon points="91,318 129,318 129,323 91,323" fill="#FAF3E3" />
+                  <path d="M146,305 L172,305 Q184,310 186,319 L146,319 Z" fill="#63381A" />
+                  <path d="M146,305 L164,305 L170,319 L146,319 Z" fill="#7D4924" />
+                  <polygon points="146,318 186,318 186,323 146,323" fill="#FAF3E3" />
+                </g>
+
+                <!-- Torso: Ocean-Blue Captain Jacket + Striped Sailor Tee + Gold Neckerchief -->
+                <g class="part-torso rig-part">
+                  <!-- Striped Sailor Shirt inside -->
+                  <rect x="122" y="138" width="32" height="78" fill="#FFFFFF" />
+                  <rect x="122" y="154" width="32" height="8" fill="#3793DE" />
+                  <rect x="122" y="170" width="32" height="8" fill="#3793DE" />
+                  <rect x="122" y="186" width="32" height="8" fill="#3793DE" />
+                  <rect x="122" y="202" width="32" height="8" fill="#3793DE" />
+
+                  <!-- Ocean-Blue Structured Jacket Left & Right -->
+                  <path d="M98,142 Q112,135 128,136 L128,220 L100,218 Q101,180 98,142 Z" fill="#2279C4" />
+                  <path d="M98,142 Q112,135 128,136 L124,158 L99,160 Z" fill="#469CE6" />
+                  <path d="M178,142 Q164,135 148,136 L148,220 L176,218 Q175,180 178,142 Z" fill="#195E9C" />
+                  <path d="M178,142 Q164,135 148,136 L151,158 L177,160 Z" fill="#2279C4" />
+
+                  <!-- Sharp Epaulettes & Gold Buttons -->
+                  <polygon points="97,140 118,135 119,142 98,146" fill="#F2BE2B" />
+                  <polygon points="158,135 179,140 178,146 157,142" fill="#D99B14" />
+                  <circle cx="122" cy="166" r="3.2" fill="#F2BE2B" />
+                  <circle cx="122" cy="184" r="3.2" fill="#F2BE2B" />
+                  <circle cx="122" cy="202" r="3.2" fill="#F2BE2B" />
+                  <circle cx="154" cy="166" r="3.2" fill="#D99B14" />
+                  <circle cx="154" cy="184" r="3.2" fill="#D99B14" />
+                  <circle cx="154" cy="202" r="3.2" fill="#D99B14" />
+
+                  <!-- Bright Yellow Sailor Neckerchief -->
+                  <polygon points="120,135 156,135 144,152 132,152" fill="#F2BE2B" />
+                  <polygon points="134,148 142,148 131,168 124,162" fill="#FFD354" />
+                  <polygon points="136,148 144,148 153,164 145,169" fill="#D99B14" />
+                  <polygon points="133,144 143,144 144,152 132,152" fill="#E3A518" />
+
+                  <!-- Belt -->
+                  <rect x="105" y="214" width="66" height="9" fill="#132940" />
+                  <rect x="133" y="213" width="10" height="11" fill="#F2BE2B" />
+                </g>
+
+                <!-- Right Arm (Raised Holding Brass Spyglass!) -->
+                <g class="part-arm-r rig-part">
+                  <path d="M172,146 L186,144 L199,182 L185,187 Z" fill="#195E9C" />
+                  <path d="M185,187 L199,182 L218,146 L206,139 Z" fill="#2279C4" />
+                  <polygon points="203,143 217,150 221,144 207,137" fill="#F2BE2B" />
+                  <path d="M207,138 L220,144 L224,132 L213,126 Z" fill="#F2BC97" />
+                  <!-- Brass Spyglass (Nested translate) -->
+                  <g transform="translate(218, 126) rotate(-32)">
+                    <g class="part-prop-float">
+                      <polygon points="-14,-6 14,-8 14,8 -14,6" fill="#7D4924" />
+                      <polygon points="-14,-6 14,-8 14,0 -14,0" fill="#9E6234" />
+                      <polygon points="14,-9 28,-11 28,11 14,9" fill="#F2BE2B" />
+                      <polygon points="14,0 28,0 28,11 14,9" fill="#C98E12" />
+                      <polygon points="-24,-4 -14,-5 -14,5 -24,4" fill="#D99B14" />
+                      <ellipse cx="28" cy="0" rx="3" ry="11" fill="#6CC0FF" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Head + Captain Cap (Pops up on Liar!) -->
+                <g class="part-head rig-part">
+                  <path d="M130,118 L146,118 L147,136 L129,136 Z" fill="#E0A17B" />
+                  <path d="M130,118 L146,118 L146,126 Q138,129 130,125 Z" fill="#CC8C66" />
+
+                  <!-- Ears -->
+                  <path d="M104,88 Q98,90 100,101 Q103,105 108,103 Z" fill="#E0A17B" />
+                  <path d="M172,88 Q178,90 176,101 Q173,105 168,103 Z" fill="#E8AE8A" />
+
+                  <!-- Sculpted Male Jawline (Crisper & Squarer than Cô Ba) -->
+                  <path d="M108,68 L168,68 L170,99 L158,120 L138,127 L118,120 L106,99 Z" fill="#F2BC97" />
+                  <path d="M150,68 L168,68 L170,99 L158,120 L138,127 L149,112 Z" fill="#E3A580" />
+                  <!-- Nose -->
+                  <polygon points="140,86 146,100 137,101" fill="#D18E68" />
+
+                  <!-- Captain Expressions -->
+                  <g class="expr-normal">
+                    <path d="M115,85 L131,84 L131,91 L116,91 Z" fill="#FFFFFF" />
+                    <circle cx="125" cy="88" r="3.8" fill="#1A2229" />
+                    <circle cx="126.5" cy="86.5" r="1.3" fill="#FFFFFF" />
+                    <path d="M147,84 L163,85 L162,91 L147,91 Z" fill="#FFFFFF" />
+                    <circle cx="156" cy="88" r="3.8" fill="#1A2229" />
+                    <circle cx="157.5" cy="86.5" r="1.3" fill="#FFFFFF" />
+                    <!-- Thick Confident Brows -->
+                    <polygon points="112,75 133,77 132,82 111,80" fill="#1D232A" />
+                    <polygon points="146,77 166,73 167,78 147,82" fill="#1D232A" />
+                    <!-- Cocky Grin -->
+                    <path d="M127,109 Q142,113 154,105 L152,111 Q140,117 127,113 Z" fill="#9E4B35" />
+                    <polygon points="131,109 150,107 148,111 132,112" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-bluff">
+                    <polygon points="114,86 131,86 131,90 115,90" fill="#FFFFFF" />
+                    <circle cx="127" cy="88" r="3" fill="#1A2229" />
+                    <polygon points="147,86 164,86 163,90 147,90" fill="#FFFFFF" />
+                    <circle cx="159" cy="88" r="3" fill="#1A2229" />
+                    <polygon points="112,78 133,82 132,86 112,82" fill="#1D232A" />
+                    <polygon points="146,82 167,76 168,80 147,86" fill="#1D232A" />
+                    <path d="M128,111 Q144,111 156,104 L154,109 Q142,115 128,114 Z" fill="#9E4B35" />
+                  </g>
+                  <g class="expr-liar">
+                    <ellipse cx="123" cy="88" rx="8" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="123" cy="88" r="3" fill="#1A2229" />
+                    <ellipse cx="155" cy="88" rx="8" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="155" cy="88" r="3" fill="#1A2229" />
+                    <polygon points="113,73 132,77 131,81 112,77" fill="#1D232A" />
+                    <polygon points="147,77 166,73 167,77 148,81" fill="#1D232A" />
+                    <rect x="132" y="106" width="16" height="11" rx="4" fill="#8C281E" />
+                    <rect x="135" y="107" width="10" height="3.5" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-win">
+                    <path d="M115,89 Q123,80 131,89 L128,91 Q123,85 118,91 Z" fill="#1D232A" />
+                    <path d="M147,89 Q155,80 163,89 L160,91 Q155,85 150,91 Z" fill="#1D232A" />
+                    <polygon points="112,74 133,76 132,80 111,78" fill="#1D232A" />
+                    <polygon points="146,76 166,74 167,78 147,80" fill="#1D232A" />
+                    <path d="M124,105 L154,105 Q152,117 139,118 Q126,117 124,105 Z" fill="#8C281E" />
+                    <polygon points="127,106 151,106 149,111 129,111" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Spiky Dark Hair Peeking Under Cap -->
+                  <path d="M104,70 L114,66 L124,74 L138,65 L156,74 L172,68 L174,88 L167,88 L164,74 L112,74 L109,88 L102,88 Z" fill="#232B34" />
+
+                  <!-- ICONIC OCEAN-BLUE CAPTAIN CAP (Pops up on Liar!) -->
+                  <g class="part-hat rig-part">
+                    <!-- Crown -->
+                    <path d="M98,52 Q138,24 180,50 L172,70 L104,70 Z" fill="#2279C4" />
+                    <path d="M144,35 Q166,40 180,50 L172,70 L144,70 Z" fill="#195E9C" />
+                    <path d="M104,48 Q126,34 150,37 L146,47 Q126,44 108,54 Z" fill="#469CE6" />
+                    <!-- Navy Cap Band & Gold Trim -->
+                    <rect x="104" y="62" width="68" height="10" fill="#132940" />
+                    <rect x="104" y="60" width="68" height="3.5" fill="#F2BE2B" />
+                    <!-- Crisp Glossy Visor -->
+                    <path d="M104,70 L174,70 Q176,81 144,82 Q112,82 104,70 Z" fill="#18222C" />
+                    <path d="M114,72 L152,72 L148,76 L116,76 Z" fill="#374859" />
+                    <!-- Gold Compass Emblem -->
+                    <polygon points="139,40 144,48 152,50 144,53 139,60 134,53 126,50 134,48" fill="#FFD354" />
+                    <circle cx="139" cy="50" r="3" fill="#132940" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="avatar-inset bg-blue" id="av-captain" title="Avatar P3 Xanh nước"></div>
+        </div>
+
+        <div class="card-body">
+          <div class="action-row" data-target="captain">
+            <button class="btn active" data-anim="idle">Đứng thở</button>
+            <button class="btn" data-anim="hop">Nhảy ô</button>
+            <button class="btn" data-anim="bluff">Khai gian</button>
+            <button class="btn danger" data-anim="liar">Bị bắt Liar!</button>
+            <button class="btn" data-anim="win">Ăn mừng</button>
+          </div>
+          <p class="meta-note"><strong>P3 · Xanh Nước:</strong> Dáng nam thuyền trưởng vai vuông, mũ hải quân và ống nhòm đồng. Tạo đối xứng rõ rệt với Cô Ba Phố Cổ (Nữ) cả về hình dáng lẫn bảng màu.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 04 · ĐỎ: TIỂU LONG ĐẠI GIA (PURE RED PLAYER TUNING) ==================== -->
+      <section class="char-card">
+        <div class="card-head c-red">
+          <div class="card-title">
+            <span class="color-dot" style="background:#FF7366;"></span>
+            <h2>04 · Tiểu Long Đại Gia (Chuẩn hóa Đỏ)</h2>
+          </div>
+          <span class="badge">P4 · Đỏ</span>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="player-pill">Màu Đỏ · Nhóm Linh vật</div>
+          <div class="speech-bubble" id="bubble-dragon">Tin anh đi, 5 bước thật!</div>
+
+          <div class="stage-figure" id="fig-dragon">
+            <svg class="char-svg anim-idle" id="svg-dragon" viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Tiểu Long Đại Gia màu Đỏ">
+              <ellipse class="part-shadow" cx="138" cy="324" rx="56" ry="12" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Tail (Crimson + Flame Gold Tuft so zero confusion with Green!) -->
+                <g class="part-tail rig-part">
+                  <path d="M114,234 Q82,246 58,224 Q46,212 42,198 L54,203 Q65,222 86,230 Q100,234 116,225 Z" fill="#C42B1E" />
+                  <path d="M114,238 Q82,250 56,228 Q50,222 46,214 L56,216 Q72,236 112,231 Z" fill="#F5C342" />
+                  <polygon points="48,205 20,192 37,185 26,170 48,181 53,165 60,192" fill="#F5A623" />
+                  <polygon points="48,205 32,188 48,181 55,196" fill="#FFD65C" />
+                </g>
+
+                <!-- Wings -->
+                <g class="part-wing-l rig-part">
+                  <path d="M110,164 L54,122 Q64,154 64,175 Q78,167 86,172 Q94,176 98,186 Z" fill="#FFF3DC" />
+                  <path d="M110,164 L64,175 Q78,167 86,172 Q94,176 98,186 Z" fill="#E3D2B3" />
+                  <path d="M110,164 L54,122 L59,117 L113,157 Z" fill="#A82317" />
+                  <path d="M110,164 L64,175 L66,169 L109,159 Z" fill="#C42B1E" />
+                </g>
+                <g class="part-wing-r rig-part">
+                  <path d="M166,164 L218,128 Q208,155 207,175 Q194,168 186,173 Q180,178 177,186 Z" fill="#EFE2C8" />
+                  <path d="M166,164 L207,175 Q194,168 186,173 Q180,178 177,186 Z" fill="#D6C29E" />
+                  <path d="M166,164 L218,128 L213,123 L163,157 Z" fill="#961D12" />
+                </g>
+
+                <!-- Legs -->
+                <g class="part-legs rig-part">
+                  <path d="M104,234 Q96,262 103,286 L95,314 L122,314 L127,282 Q132,258 134,238 Z" fill="#DF3C2E" />
+                  <path d="M119,238 Q121,264 115,314 L122,314 L127,282 Q132,258 134,238 Z" fill="#B5291D" />
+                  <path d="M95,302 L123,302 L125,318 L85,318 Q86,307 95,302 Z" fill="#DF3C2E" />
+                  <polygon points="86,318 77,320 87,308" fill="#FAF3E3" />
+                  <polygon points="99,318 94,323 106,318" fill="#FAF3E3" />
+                  <polygon points="113,318 112,323 121,318" fill="#FAF3E3" />
+
+                  <path d="M140,238 Q144,262 150,284 L152,314 L179,314 L174,282 Q178,256 168,234 Z" fill="#C42B1E" />
+                  <path d="M140,238 Q144,262 150,284 L152,314 L164,314 L161,280 Q162,256 156,236 Z" fill="#DF3C2E" />
+                  <path d="M150,302 L178,302 Q188,307 190,318 L150,318 Z" fill="#D13325" />
+                  <polygon points="189,318 198,320 187,308" fill="#FAF3E3" />
+                  <polygon points="172,318 177,323 166,318" fill="#FAF3E3" />
+                  <polygon points="157,318 159,323 151,318" fill="#FAF3E3" />
+                </g>
+
+                <!-- Left Arm -->
+                <g class="part-arm-l rig-part">
+                  <path d="M110,156 L82,184 Q78,189 82,194 L98,218 L110,211 L97,189 L115,170 Z" fill="#DF3C2E" />
+                  <path d="M110,156 L82,184 L91,188 L115,170 Z" fill="#F2614E" />
+                  <path d="M96,209 L112,207 L115,220 L100,221 Z" fill="#DF3C2E" />
+                </g>
+
+                <!-- Torso + Sleek Charcoal-Black Tycoon Vest (keeps RED 100% pure!) -->
+                <g class="part-torso rig-part">
+                  <path d="M108,144 L166,144 Q179,192 174,234 Q162,256 138,256 Q114,256 102,234 Q97,192 108,144 Z" fill="#DF3C2E" />
+                  <path d="M148,144 L166,144 Q179,192 174,234 Q162,256 146,256 Z" fill="#B5291D" />
+                  <path d="M124,148 L155,148 Q161,200 156,249 Q140,253 122,249 Q118,200 124,148 Z" fill="#F5C342" />
+                  <path d="M144,148 L155,148 Q161,200 156,249 L144,250 Z" fill="#DFA724" />
+                  <polygon points="122,178 156,178 156,182 122,182" fill="#CC9018" />
+                  <polygon points="122,202 156,202 156,206 122,206" fill="#CC9018" />
+                  <polygon points="123,225 155,225 155,229 123,229" fill="#CC9018" />
+
+                  <!-- Sleek Dark Charcoal Vest (replaces teal so zero clash with Green/Blue!) -->
+                  <path d="M106,144 L126,144 L141,193 L137,232 L103,218 Q101,182 106,144 Z" fill="#2A343E" />
+                  <polygon points="118,144 126,144 141,193 125,180 114,162" fill="#414F5E" />
+                  <path d="M168,144 L150,144 L140,193 L143,232 L174,218 Q175,182 168,144 Z" fill="#1C242C" />
+                  <polygon points="158,144 150,144 140,193 154,180 162,162" fill="#2E3945" />
+                  <polygon points="110,203 126,206 125,210 109,207" fill="#141A20" />
+                  <polygon points="153,206 167,203 168,207 154,210" fill="#10151A" />
+                  <polygon points="137,194 147,194 150,202 145,208 139,208 134,202" fill="#FFD34D" />
+                  <rect x="140" y="198" width="4" height="6" fill="#A66D12" />
+                </g>
+
+                <!-- Right Arm + Isometric Die -->
+                <g class="part-arm-r rig-part">
+                  <path d="M166,158 L192,175 Q197,177 200,172 L216,142 L204,135 L188,160 L169,147 Z" fill="#C42B1E" />
+                  <path d="M192,175 L216,142 L209,138 L189,167 Z" fill="#DF3C2E" />
+                  <path d="M202,136 L217,142 L222,128 L209,122 Z" fill="#DF3C2E" />
+                  <g transform="translate(216, 102)">
+                    <g class="part-prop-float">
+                      <polygon points="0,-20 20,-10 0,0 -20,-10" fill="#FAF4E6" />
+                      <polygon points="-20,-10 0,0 0,22 -20,12" fill="#E5D9BF" />
+                      <polygon points="20,-10 0,0 0,22 20,12" fill="#CFC0A0" />
+                      <polygon points="-8,-11 -3,-13 0,-11 -5,-9" fill="#C42B1E" />
+                      <polygon points="1,-8 6,-10 9,-8 4,-6" fill="#C42B1E" />
+                      <polygon points="-15,-2 -11,0 -11,4 -15,2" fill="#A62216" />
+                      <polygon points="-11,4 -7,6 -7,10 -11,8" fill="#A62216" />
+                      <polygon points="-7,10 -3,12 -3,16 -7,14" fill="#A62216" />
+                      <polygon points="8,4 13,2 13,7 8,9" fill="#8C1A10" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Dragon Head -->
+                <g class="part-head rig-part">
+                  <path d="M124,126 L150,126 L152,148 L122,148 Z" fill="#DF3C2E" />
+                  <path d="M132,128 L150,128 L152,148 L132,148 Z" fill="#F5C342" />
+                  <path d="M118,66 Q104,48 97,32 L110,31 Q118,46 130,60 Z" fill="#E0A628" />
+                  <path d="M118,66 Q104,48 97,32 L104,32 Q112,48 123,63 Z" fill="#FFD663" />
+                  <path d="M150,64 Q162,48 168,32 L156,31 Q148,45 140,58 Z" fill="#C98E1C" />
+                  <path d="M150,64 Q162,48 168,32 L162,32 Q153,47 145,61 Z" fill="#F5C342" />
+                  <!-- Flame Orange-Gold Crest (harmonious with Red) -->
+                  <polygon points="120,64 130,36 140,54 150,40 154,64" fill="#F59E23" />
+                  <polygon points="120,64 130,36 136,58" fill="#FFD354" />
+                  <polygon points="106,78 82,65 95,88 108,88" fill="#B5291D" />
+                  <polygon points="106,78 82,65 100,82" fill="#DF3C2E" />
+                  <polygon points="166,78 184,70 174,88 164,88" fill="#9E2116" />
+                  <polygon points="108,92 87,98 98,108 89,116 114,114" fill="#F5C342" />
+                  <polygon points="108,104 89,116 114,114" fill="#D99B1E" />
+                  <path d="M107,68 Q126,54 156,58 Q169,66 170,84 L184,92 Q187,104 176,114 L152,128 Q126,130 112,116 Q102,98 107,68 Z" fill="#DF3C2E" />
+                  <path d="M107,68 Q126,54 156,58 Q165,64 166,72 L114,76 Z" fill="#F2614E" />
+                  <polygon points="136,88 184,92 180,99 140,97" fill="#F2614E" />
+                  <path d="M124,114 L175,114 Q167,128 148,130 Q132,129 124,114 Z" fill="#F5C342" />
+                  <path d="M148,114 L175,114 Q167,128 148,130 Z" fill="#DBA129" />
+                  <polygon points="168,96 173,97 172,101 167,100" fill="#8C1E12" />
+                  <polygon points="177,96 181,97 180,101 176,100" fill="#8C1E12" />
+
+                  <g class="expr-normal">
+                    <path d="M134,112 Q156,113 176,108 L174,113 Q155,117 134,115 Z" fill="#8C1E12" />
+                    <polygon points="162,111 167,111 165,118" fill="#FFFFFF" />
+                    <polygon points="116,72 140,76 138,82 114,78" fill="#F5C342" />
+                    <polygon points="150,74 170,69 172,75 152,80" fill="#F5C342" />
+                  </g>
+                  <g class="expr-bluff">
+                    <path d="M132,113 Q156,112 178,106 L176,112 Q155,117 132,116 Z" fill="#8C1E12" />
+                    <polygon points="165,109 171,109 169,117" fill="#FFFFFF" />
+                    <polygon points="116,74 141,79 139,84 114,79" fill="#F5C342" />
+                    <polygon points="150,78 172,68 173,74 152,82" fill="#F5C342" />
+                  </g>
+                  <g class="expr-liar">
+                    <ellipse cx="129" cy="82" rx="7.5" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="130" cy="82" r="3" fill="#161C22" />
+                    <ellipse cx="157" cy="82" rx="7.5" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="157" cy="82" r="3" fill="#161C22" />
+                    <polygon points="118,69 138,73 137,77 117,73" fill="#F5C342" />
+                    <polygon points="150,73 168,68 169,72 151,77" fill="#F5C342" />
+                    <path d="M140,108 L170,108 Q167,122 155,122 Q143,122 140,108 Z" fill="#7D180E" />
+                    <polygon points="146,108 152,108 149,113" fill="#FFFFFF" />
+                    <polygon points="160,108 166,108 163,113" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-win">
+                    <path d="M132,108 L178,106 Q172,121 155,121 Q138,121 132,108 Z" fill="#7D180E" />
+                    <polygon points="136,108 174,107 172,112 138,112" fill="#FFFFFF" />
+                    <polygon points="115,70 140,73 139,79 114,76" fill="#F5C342" />
+                    <polygon points="149,73 171,67 172,73 150,79" fill="#F5C342" />
+                  </g>
+
+                  <g class="part-glasses rig-part">
+                    <polygon points="106,84 120,86 120,90 106,88" fill="#181E26" />
+                    <polygon points="118,80 146,82 142,98 121,96" fill="#181E26" />
+                    <polygon points="145,83 153,83 153,88 145,88" fill="#181E26" />
+                    <polygon points="152,81 178,79 174,96 154,97" fill="#232B36" />
+                    <polygon points="124,82 130,82 125,95 121,95" fill="#FFFFFF" opacity="0.88" />
+                    <polygon points="133,83 136,83 131,96 129,96" fill="#FFFFFF" opacity="0.55" />
+                    <polygon points="158,82 164,81 159,95 155,95" fill="#FFFFFF" opacity="0.88" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="avatar-inset bg-red" id="av-dragon" title="Avatar P4 Đỏ"></div>
+        </div>
+
+        <div class="card-body">
+          <div class="action-row" data-target="dragon">
+            <button class="btn active" data-anim="idle">Đứng thở</button>
+            <button class="btn" data-anim="hop">Nhảy ô</button>
+            <button class="btn" data-anim="bluff">Khai gian</button>
+            <button class="btn danger" data-anim="liar">Bị bắt Liar!</button>
+            <button class="btn" data-anim="win">Ăn mừng</button>
+          </div>
+          <p class="meta-note"><strong>P4 · Đỏ Rực:</strong> Đổi áo ghi-lê từ xanh ngọc sang đen than & bờm vàng cam để không bị trùng sắc với người chơi Xanh lá / Xanh nước khi thu nhỏ.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 4-PLAYER LIVE BOARD & HUD PREVIEW ==================== -->
+    <section class="board-section">
+      <div class="section-head">
+        <div>
+          <h3>Kiểm tra cả 4 người chơi cùng lúc trên bàn cờ & thanh HUD</h3>
+          <p>Đối chiếu độ phân biệt màu (Vàng · Xanh lá · Xanh nước · Đỏ) và hình dáng ở tỷ lệ thực. Bấm <strong>Thử đen trắng</strong> ở trên để kiểm tra khả năng nhận diện không cần màu.</p>
+        </div>
+        <div class="global-controls">
+          <button class="btn" id="btnHopBoard">Thử nhảy cả 4 quân</button>
+        </div>
+      </div>
+
+      <!-- 4-Player HUD Strip -->
+      <div class="hud-strip">
+        <div class="hud-player p-y">
+          <div class="hud-av bg-yellow" id="hud-tycoon"></div>
+          <div class="hud-info"><strong>P1 · Cô Ba Phố Cổ</strong><span>Vàng · 1.210K · Đà Lạt</span></div>
+        </div>
+        <div class="hud-player p-g">
+          <div class="hud-av bg-green" id="hud-frog"></div>
+          <div class="hud-info"><strong>P2 · Ếch Nón Lá</strong><span>Xanh lá · 980K · Bảo Lộc</span></div>
+        </div>
+        <div class="hud-player p-b">
+          <div class="hud-av bg-blue" id="hud-captain"></div>
+          <div class="hud-info"><strong>P3 · Thuyền Trưởng</strong><span>Xanh nước · 840K · Vũng Tàu</span></div>
+        </div>
+        <div class="hud-player p-r">
+          <div class="hud-av bg-red" id="hud-dragon"></div>
+          <div class="hud-info"><strong>P4 · Tiểu Long</strong><span>Đỏ · 1.450K · Cần Thơ</span></div>
+        </div>
+      </div>
+
+      <div class="board-preview" id="boardPreview">
+        <svg class="board-bg-svg" viewBox="0 0 1200 615" xmlns="http://www.w3.org/2000/svg" aria-label="Bàn cờ MonoBar 4 người chơi">
+          <rect width="1200" height="615" fill="#46AAB4" />
+          <path d="M90,110 Q110,102 130,110 Q150,118 170,110" fill="none" stroke="#85D2D8" stroke-width="4" stroke-linecap="round" />
+          <path d="M980,95 Q1000,87 1020,95 Q1040,103 1060,95" fill="none" stroke="#85D2D8" stroke-width="4" stroke-linecap="round" />
+          <path d="M120,490 Q140,482 160,490 Q180,498 200,490" fill="none" stroke="#85D2D8" stroke-width="4" stroke-linecap="round" />
+          <path d="M960,515 Q980,507 1000,515 Q1020,523 1040,515" fill="none" stroke="#85D2D8" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Board Center Courtyard -->
+          <polygon points="110,335 585,92 815,311 465,518" fill="#BFE7CE" />
+          <circle cx="485" cy="316" r="112" fill="none" stroke="#9BD1B2" stroke-width="4" stroke-dasharray="14 10" />
+          <text x="485" y="330" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="40" font-weight="900" fill="#1E6B64" opacity="0.55">MonoBar</text>
+
+          <!-- Board Base Thickness -->
+          <polygon points="110,335 465,518 465,534 110,351" fill="#C9BA9B" />
+          <polygon points="605,550 1045,326 1045,342 605,566" fill="#C9BA9B" />
+          <polygon points="485,479 605,550 605,566 485,495" fill="#B8A787" />
+
+          <!-- Top-Right Tiles -->
+          <g>
+            <polygon points="585,92 695,148 595,199 485,143" fill="#FAF0DC" stroke="#DECFA8" stroke-width="2" />
+            <polygon points="585,92 695,148 672,160 562,104" fill="#F29F74" />
+            <text x="588" y="160" text-anchor="middle" font-size="17" font-weight="800" fill="#2A3A44">Đà Lạt</text>
+          </g>
+          <g>
+            <polygon points="695,148 805,204 705,255 595,199" fill="#FAF0DC" stroke="#DECFA8" stroke-width="2" />
+            <polygon points="695,148 805,204 782,216 672,160" fill="#F29F74" />
+            <text x="698" y="216" text-anchor="middle" font-size="17" font-weight="800" fill="#2A3A44">Bảo Lộc</text>
+          </g>
+          <g>
+            <polygon points="805,204 915,260 815,311 705,255" fill="#FAF0DC" stroke="#DECFA8" stroke-width="2" />
+            <polygon points="805,204 915,260 892,272 782,216" fill="#F29F74" />
+            <text x="808" y="272" text-anchor="middle" font-size="17" font-weight="800" fill="#2A3A44">Biên Hòa</text>
+          </g>
+          <g>
+            <polygon points="915,260 1045,326 935,382 815,311" fill="#E6F4F0" stroke="#B9D9D0" stroke-width="2" />
+            <text x="930" y="330" text-anchor="middle" font-size="18" font-weight="800" fill="#17665E">Bến tàu</text>
+          </g>
+
+          <!-- Bottom-Right Tiles -->
+          <g>
+            <polygon points="815,311 935,382 825,438 705,367" fill="#FFF3D6" stroke="#DFC896" stroke-width="2" />
+            <polygon points="815,311 838,325 728,381 705,367" fill="#4BA8C7" />
+            <text x="820" y="388" text-anchor="middle" font-size="17" font-weight="800" fill="#2A3A44">Vũng Tàu</text>
+          </g>
+          <g>
+            <polygon points="705,367 825,438 715,494 595,423" fill="#FAF0DC" stroke="#DECFA8" stroke-width="2" />
+            <polygon points="705,367 728,381 618,437 595,423" fill="#E7B343" />
+            <text x="710" y="446" text-anchor="middle" font-size="17" font-weight="800" fill="#2A3A44">Cần Thơ</text>
+          </g>
+          <g>
+            <polygon points="595,423 715,494 605,550 485,479" fill="#FAF0DC" stroke="#DECFA8" stroke-width="2" />
+            <polygon points="595,423 618,437 508,493 485,479" fill="#E7B343" />
+            <text x="600" y="502" text-anchor="middle" font-size="17" font-weight="800" fill="#2A3A44">Mỹ Tho</text>
+          </g>
+
+          <!-- Colored Ownership Rent Pills -->
+          <g transform="translate(612, 62)">
+            <rect x="0" y="0" width="68" height="24" rx="12" fill="#E5A317" stroke="#fff" stroke-width="2.5" />
+            <text x="34" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">240K</text>
+          </g>
+          <g transform="translate(760, 128)">
+            <rect x="0" y="0" width="68" height="24" rx="12" fill="#229E56" stroke="#fff" stroke-width="2.5" />
+            <text x="34" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">180K</text>
+          </g>
+          <g transform="translate(888, 398)">
+            <rect x="0" y="0" width="68" height="24" rx="12" fill="#2279C4" stroke="#fff" stroke-width="2.5" />
+            <text x="34" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">300K</text>
+          </g>
+          <g transform="translate(764, 466)">
+            <rect x="0" y="0" width="68" height="24" rx="12" fill="#DC3C2E" stroke="#fff" stroke-width="2.5" />
+            <text x="34" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">510K</text>
+          </g>
+        </svg>
+
+        <!-- All 4 Animated Pawns on Tiles -->
+        <div class="board-pawn" id="pawn-tycoon" style="left: 49%; top: 24%;"><div class="pawn-ring r-yellow"></div></div>
+        <div class="board-pawn" id="pawn-frog" style="left: 58.2%; top: 33%;"><div class="pawn-ring r-green"></div></div>
+        <div class="board-pawn" id="pawn-captain" style="left: 68.5%; top: 61%;"><div class="pawn-ring r-blue"></div></div>
+        <div class="board-pawn" id="pawn-dragon" style="left: 59%; top: 71%;"><div class="pawn-ring r-red"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CHARS = ["tycoon", "frog", "captain", "dragon"];
+    const ANIMS = ["anim-idle", "anim-hop", "anim-bluff", "anim-liar", "anim-win"];
+
+    const AVATAR_VIEWBOX = {
+      tycoon: "85 32 108 108",
+      frog: "66 20 144 144",
+      captain: "84 26 108 108",
+      dragon: "84 30 108 108"
+    };
+
+    const SPEECH = {
+      tycoon: {
+        idle: "",
+        hop: "Qua Bảo Lộc nào!",
+        bluff: "Khai 4 bước nhé...",
+        liar: "Ủa?! Sao bắt được?!",
+        win: "Chốt đơn đất vàng!"
+      },
+      frog: {
+        idle: "",
+        hop: "Ộp! Nhảy tới đây!",
+        bluff: "Ộp! Chắc kèo 6 bước!",
+        liar: "Ối! Bay cả nón lá!!",
+        win: "Hốt trọn tiền thuê!"
+      },
+      captain: {
+        idle: "",
+        hop: "Cập bến Vũng Tàu!",
+        bluff: "Gió thuận rồi, 3 bước!",
+        liar: "Khoan! Sóng đánh lệch!",
+        win: "Làm chủ vùng biển!"
+      },
+      dragon: {
+        idle: "",
+        hop: "Nhảy sang Cần Thơ!",
+        bluff: "Tin anh đi, 5 bước thật!",
+        liar: "Á! Tụt cả kính!!",
+        win: "Độc quyền rồi nha!"
+      }
+    };
+
+    // Clone vector SVGs cleanly into Avatars, HUD strip, and Board Pawns so all stay 100% in sync!
+    function buildClones() {
+      CHARS.forEach(id => {
+        const src = document.getElementById("svg-" + id);
+
+        // Card bottom-left Avatar (static clean crop of head & shoulders)
+        const avClone = src.cloneNode(true);
+        avClone.removeAttribute("id");
+        avClone.setAttribute("class", "");
+        avClone.setAttribute("viewBox", AVATAR_VIEWBOX[id]);
+        const avHost = document.getElementById("av-" + id);
+        avHost.innerHTML = "";
+        avHost.appendChild(avClone);
+
+        // HUD strip Avatar
+        const hudClone = avClone.cloneNode(true);
+        const hudHost = document.getElementById("hud-" + id);
+        hudHost.innerHTML = "";
+        hudHost.appendChild(hudClone);
+
+        // Live animated Board Pawn
+        const pawnClone = src.cloneNode(true);
+        pawnClone.removeAttribute("id");
+        const pawnHost = document.getElementById("pawn-" + id);
+        pawnHost.querySelectorAll("svg").forEach(el => el.remove());
+        pawnHost.appendChild(pawnClone);
+      });
+    }
+
+    function setCharAnim(charId, animName) {
+      const heroSvg = document.getElementById("svg-" + charId);
+      const boardSvg = document.getElementById("pawn-" + charId).querySelector("svg");
+      const bubble = document.getElementById("bubble-" + charId);
+
+      [heroSvg, boardSvg].forEach(el => {
+        if (!el) return;
+        ANIMS.forEach(c => el.classList.remove(c));
+        el.classList.add("anim-" + animName);
+      });
+
+      const msg = SPEECH[charId][animName] || "";
+      bubble.textContent = msg;
+      bubble.classList.toggle("show", Boolean(msg));
+      bubble.classList.toggle("liar", animName === "liar");
+
+      const row = document.querySelector(`.action-row[data-target="${charId}"]`);
+      if (row) {
+        row.querySelectorAll("button").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.anim === animName);
+        });
+      }
+    }
+
+    buildClones();
+
+    document.querySelectorAll(".action-row button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setCharAnim(btn.closest(".action-row").dataset.target, btn.dataset.anim);
+      });
+    });
+
+    document.querySelectorAll("[data-global-anim]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const anim = btn.dataset.globalAnim;
+        document.querySelectorAll("[data-global-anim]").forEach(b => b.classList.toggle("active", b === btn));
+        CHARS.forEach(id => setCharAnim(id, anim));
+      });
+    });
+
+    document.getElementById("btnScale").addEventListener("click", function () {
+      const on = this.classList.toggle("toggle-on");
+      CHARS.forEach(id => document.getElementById("fig-" + id).classList.toggle("pawn-scale", on));
+    });
+
+    document.getElementById("btnGray").addEventListener("click", function () {
+      const on = this.classList.toggle("toggle-on");
+      document.body.classList.toggle("grayscale-mode", on);
+    });
+
+    document.getElementById("btnRig").addEventListener("click", function () {
+      const on = this.classList.toggle("toggle-on");
+      document.body.classList.toggle("show-rig", on);
+    });
+
+    // Cycle all 4 pawns smoothly across tiles
+    const TILE_RING = [
+      { left: "49.0%", top: "24.0%" }, // Đà Lạt
+      { left: "58.2%", top: "33.0%" }, // Bảo Lộc
+      { left: "67.2%", top: "42.0%" }, // Biên Hòa
+      { left: "77.5%", top: "51.5%" }, // Bến tàu
+      { left: "68.5%", top: "61.0%" }, // Vũng Tàu
+      { left: "59.0%", top: "71.0%" }, // Cần Thơ
+      { left: "50.0%", top: "80.0%" }  // Mỹ Tho
+    ];
+    const pawnIdx = { tycoon: 0, frog: 1, captain: 4, dragon: 5 };
+
+    document.getElementById("btnHopBoard").addEventListener("click", () => {
+      CHARS.forEach(id => {
+        pawnIdx[id] = (pawnIdx[id] + 1) % TILE_RING.length;
+        setCharAnim(id, "hop");
+        const p = document.getElementById("pawn-" + id);
+        p.style.left = TILE_RING[pawnIdx[id]].left;
+        p.style.top = TILE_RING[pawnIdx[id]].top;
+      });
+      setTimeout(() => {
+        CHARS.forEach(id => setCharAnim(id, "idle"));
+      }, 680);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/**
+ * MonoBar · Shared Animations Stylesheet
+ * Gồm 2 nhóm animation nhẹ (60fps, thuần CSS transform trên SVG rig/ambient layers):
+ *  1) Ambient nền thành phố & ô đặc biệt (mây, khinh khí cầu, chim én, sóng nước, khói tàu, vòng quay, khiên, quân cờ)
+ *  2) Character Skeletal Rigging & Expressions (Idle, Hop, Bluff, Liar, Win) cho 4 file SVG nhân vật độc lập
+ */
+
+/* ============================================================
+   1. AMBIENT BOARD & BACKGROUND LOOPING ANIMATIONS
+   ============================================================ */
+.cloud-slow { animation: cloudDrift 54s linear infinite; }
+.cloud-med { animation: cloudDrift 38s linear infinite; }
+.cloud-fast { animation: cloudDrift 28s linear infinite; }
+.balloon-bob { animation: balloonFloat 7.5s ease-in-out infinite; }
+.bird-glide-1 { animation: birdGlide 26s linear infinite; }
+.bird-glide-2 { animation: birdGlide 34s linear infinite; animation-delay: -13s; }
+.radar-spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 4.5s linear infinite; }
+.wheel-spin-slow { transform-box: fill-box; transform-origin: center; animation: spinSlow 14s linear infinite; }
+.flag-wave { transform-box: fill-box; transform-origin: 0% 50%; animation: flagFlutter 2.2s ease-in-out infinite; }
+.sun-pulse { transform-box: fill-box; transform-origin: center; animation: sunGlow 6s ease-in-out infinite; }
+.shield-bob { transform-box: fill-box; transform-origin: center; animation: shieldFloat 2.4s ease-in-out infinite; }
+.wave-ripple { transform-box: fill-box; transform-origin: center; animation: wavePulse 3.2s ease-in-out infinite; }
+.smoke-puff { transform-box: fill-box; transform-origin: center; animation: smokeRise 2.8s ease-out infinite; }
+.boat-bob { transform-box: fill-box; transform-origin: center; animation: boatRock 3.4s ease-in-out infinite; }
+.highlight-pulse { animation: tileGlow 1.5s ease-in-out infinite; }
+
+.pawn-body { transform-box: fill-box; transform-origin: 50% 96%; animation: pawnIdle 2.1s ease-in-out infinite; }
+.pawn-hopping .pawn-body { animation: pawnHop 0.42s cubic-bezier(0.32, 0.05, 0.25, 1) infinite; }
+
+/* Khi gắn nhân vật SVG lên quân cờ (đã có vòng chân theo màu) hoặc avatar cận mặt thì ẩn bóng đất mặc định */
+.pawn-char .part-shadow,
+.pt-avatar-inner .part-shadow {
+  display: none;
+}
+
+.die-box.rolling { animation: dieShake 0.28s ease-in-out infinite; }
+.turn-bar-fill { animation: turnTimer 14s linear infinite; }
+
+@keyframes turnTimer { 0% { width: 100%; } 100% { width: 18%; } }
+@keyframes cloudDrift { 0% { transform: translateX(-180px); } 100% { transform: translateX(1780px); } }
+@keyframes balloonFloat { 0%, 100% { transform: translate(0, 0) rotate(-2deg); } 50% { transform: translate(12px, -16px) rotate(2deg); } }
+@keyframes birdGlide { 0% { transform: translate(-120px, 24px); } 50% { transform: translate(820px, -16px); } 100% { transform: translate(1740px, 16px); } }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes flagFlutter { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-6deg) scaleX(0.92); } }
+@keyframes sunGlow { 0%, 100% { opacity: 0.24; transform: scale(1); } 50% { opacity: 0.38; transform: scale(1.06); } }
+@keyframes shieldFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes wavePulse { 0%, 100% { transform: scale(1); opacity: 0.72; } 50% { transform: scale(1.06); opacity: 0.35; } }
+@keyframes smokeRise { 0% { transform: translate(0, 0) scale(0.7); opacity: 0.85; } 100% { transform: translate(8px, -16px) scale(1.45); opacity: 0; } }
+@keyframes boatRock { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2.5px) rotate(-1.6deg); } }
+@keyframes tileGlow { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.35; } }
+@keyframes pawnIdle { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.02); } }
+@keyframes pawnHop { 0%, 100% { transform: translateY(0) scale(1.06, 0.93); } 50% { transform: translateY(-22px) scale(0.95, 1.06); } }
+@keyframes dieShake { 0%, 100% { transform: rotate(-7deg) scale(1.06); } 50% { transform: rotate(7deg) scale(0.95); } }
+
+/* ============================================================
+   2. CHARACTER SKELETAL RIGGING ANIMATIONS (BUSINESS TOUR STYLE)
+   ============================================================ */
+.anim-idle .part-shadow { transform-box: fill-box; transform-origin: center; animation: shadowIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-head { transform-box: fill-box; transform-origin: 50% 88%; animation: headIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armRightIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-arm-l { transform-box: fill-box; transform-origin: 82% 14%; animation: armLeftIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-wing-l { transform-box: fill-box; transform-origin: 95% 65%; animation: wingLeftIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-wing-r { transform-box: fill-box; transform-origin: 5% 65%; animation: wingRightIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-tail { transform-box: fill-box; transform-origin: 92% 76%; animation: tailIdle 2.1s ease-in-out infinite; }
+.anim-idle .part-prop-float { transform-box: fill-box; transform-origin: center; animation: propFloat 2.1s ease-in-out infinite; }
+
+.anim-hop .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyHop 0.62s cubic-bezier(0.32, 0.04, 0.25, 1) infinite; }
+.anim-hop .part-shadow { transform-box: fill-box; transform-origin: center; animation: shadowHop 0.62s ease-in-out infinite; }
+.anim-hop .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armHopR 0.62s ease-in-out infinite; }
+.anim-hop .part-arm-l { transform-box: fill-box; transform-origin: 82% 14%; animation: armHopL 0.62s ease-in-out infinite; }
+.anim-hop .part-wing-l { transform-box: fill-box; transform-origin: 95% 65%; animation: wingFlapL 0.62s ease-in-out infinite; }
+.anim-hop .part-wing-r { transform-box: fill-box; transform-origin: 5% 65%; animation: wingFlapR 0.62s ease-in-out infinite; }
+
+.anim-bluff .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyBluff 1.6s ease-in-out infinite; }
+.anim-bluff .part-head { transform-box: fill-box; transform-origin: 50% 88%; animation: headBluff 1.6s ease-in-out infinite; }
+.anim-bluff .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armBluff 1.6s ease-in-out infinite; }
+.anim-bluff .part-glasses { transform-box: fill-box; transform-origin: center; animation: glassesTilt 1.6s ease-in-out infinite; }
+.anim-bluff .part-prop-float { transform-box: fill-box; transform-origin: center; animation: propSpin 1.6s ease-in-out infinite; }
+
+.anim-liar .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyLiar 0.55s ease-in-out infinite; }
+.anim-liar .part-head { transform-box: fill-box; transform-origin: 50% 88%; animation: headLiar 0.55s ease-in-out infinite; }
+.anim-liar .part-glasses { transform-box: fill-box; transform-origin: center; animation: glassesDrop 0.55s ease-in-out infinite; }
+.anim-liar .part-hat { transform-box: fill-box; transform-origin: center; animation: hatPop 0.55s ease-in-out infinite; }
+.anim-liar .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armShockR 0.55s ease-in-out infinite; }
+
+.anim-win .part-root { transform-box: fill-box; transform-origin: 50% 96%; animation: bodyWin 0.9s ease-in-out infinite; }
+.anim-win .part-arm-r { transform-box: fill-box; transform-origin: 18% 18%; animation: armWinR 0.9s ease-in-out infinite; }
+.anim-win .part-arm-l { transform-box: fill-box; transform-origin: 82% 14%; animation: armWinL 0.9s ease-in-out infinite; }
+.anim-win .part-wing-l { transform-box: fill-box; transform-origin: 95% 65%; animation: wingFlapL 0.45s ease-in-out infinite; }
+.anim-win .part-wing-r { transform-box: fill-box; transform-origin: 5% 65%; animation: wingFlapR 0.45s ease-in-out infinite; }
+
+/* Expression layer toggles — default only .expr-normal shows */
+.expr-bluff, .expr-liar, .expr-win { display: none; }
+.anim-bluff .expr-normal { display: none; }
+.anim-bluff .expr-bluff { display: inline; }
+.anim-liar .expr-normal { display: none; }
+.anim-liar .expr-liar { display: inline; }
+.anim-win .expr-normal { display: none; }
+.anim-win .expr-win { display: inline; }
+
+/* Debug overlay for inspecting skeletal rig parts */
+.show-rig .rig-part {
+  filter: drop-shadow(0 0 1.4px rgba(217, 60, 46, 0.88));
+}
+
+@keyframes bodyIdle { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.015); } }
+@keyframes shadowIdle { 0%, 100% { transform: scaleX(1); opacity: 0.22; } 50% { transform: scaleX(0.95); opacity: 0.17; } }
+@keyframes headIdle { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-1.2px); } }
+@keyframes armRightIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+@keyframes armLeftIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes wingLeftIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
+@keyframes wingRightIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+@keyframes tailIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+@keyframes propFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+
+@keyframes bodyHop {
+  0%, 100% { transform: translateY(0) scale(1.05, 0.94); }
+  45% { transform: translateY(-26px) scale(0.96, 1.05) rotate(-3deg); }
+  75% { transform: translateY(-10px) scale(0.99, 1.02) rotate(2deg); }
+}
+@keyframes shadowHop { 0%, 100% { transform: scale(1.04); opacity: 0.25; } 45% { transform: scale(0.68); opacity: 0.12; } }
+@keyframes armHopR { 0%, 100% { transform: rotate(4deg); } 45% { transform: rotate(-18deg); } }
+@keyframes armHopL { 0%, 100% { transform: rotate(-3deg); } 45% { transform: rotate(15deg); } }
+@keyframes wingFlapL { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-22deg); } }
+@keyframes wingFlapR { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(22deg); } }
+
+@keyframes bodyBluff { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-2.5deg) translateY(-2px); } }
+@keyframes headBluff { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-5deg) translateX(-2px); } 75% { transform: rotate(4deg) translateX(1px); } }
+@keyframes armBluff { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-15deg); } 65% { transform: rotate(-4deg); } }
+@keyframes glassesTilt { 0%, 100% { transform: translateY(0) rotate(0deg); } 45% { transform: translateY(4px) rotate(-4deg); } }
+@keyframes propSpin { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-15deg); } }
+
+@keyframes bodyLiar {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-5px) rotate(-4deg) scaleY(0.96); }
+  50% { transform: translateX(5px) rotate(4deg) scaleY(1.02); }
+  75% { transform: translateX(-4px) rotate(-2deg); }
+}
+@keyframes headLiar { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-7deg) translateY(-4px); } 70% { transform: rotate(6deg); } }
+@keyframes glassesDrop { 0%, 100% { transform: translateY(9px) rotate(-8deg); } 50% { transform: translateY(12px) rotate(5deg); } }
+@keyframes hatPop { 0%, 100% { transform: translateY(-10px) rotate(-8deg); } 50% { transform: translateY(-16px) rotate(6deg); } }
+@keyframes armShockR { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(-28deg); } }
+
+@keyframes bodyWin {
+  0%, 100% { transform: translateY(0) scale(1.04, 0.96); }
+  40% { transform: translateY(-20px) scale(0.97, 1.04); }
+  70% { transform: translateY(-6px) rotate(3deg); }
+}
+@keyframes armWinR { 0%, 100% { transform: rotate(-12deg); } 40% { transform: rotate(-30deg); } }
+@keyframes armWinL { 0%, 100% { transform: rotate(8deg); } 40% { transform: rotate(24deg); } }

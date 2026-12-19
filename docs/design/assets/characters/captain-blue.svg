@@ -1,0 +1,166 @@
+<svg viewBox="0 0 276 356" xmlns="http://www.w3.org/2000/svg" aria-label="Thuyền Trưởng Biển Đông màu Xanh nước">
+  <style>.expr-bluff,.expr-liar,.expr-win{display:none;}</style>
+              <ellipse class="part-shadow" cx="138" cy="324" rx="52" ry="12" fill="#25343D" opacity="0.22" />
+
+              <g class="part-root">
+                <!-- Left Arm (Hand tucked confidently in jacket pocket) -->
+                <g class="part-arm-l rig-part">
+                  <path d="M103,148 L80,178 L96,216 L110,208 L97,181 L111,164 Z" fill="#2279C4" />
+                  <path d="M103,148 L80,178 L90,182 L111,164 Z" fill="#469CE6" />
+                  <polygon points="94,207 109,204 112,217 98,219" fill="#E8AE8A" />
+                </g>
+
+                <!-- Legs: Crisp Navy Sailor Trousers + Boat Shoes -->
+                <g class="part-legs rig-part">
+                  <!-- Left Leg -->
+                  <path d="M108,218 L136,218 L130,302 L102,302 Z" fill="#1C3959" />
+                  <path d="M108,218 L122,218 L116,302 L102,302 Z" fill="#274E78" />
+                  <!-- Rolled trouser cuff -->
+                  <polygon points="100,295 131,295 130,305 101,305" fill="#3B6FA3" />
+                  <!-- Right Leg -->
+                  <path d="M138,218 L168,218 L174,302 L144,302 Z" fill="#274E78" />
+                  <path d="M154,218 L168,218 L174,302 L159,302 Z" fill="#17304D" />
+                  <polygon points="143,295 175,295 174,305 144,305" fill="#2F5D8C" />
+                  <!-- Boat Shoes -->
+                  <path d="M103,305 L128,305 L129,319 L91,319 Q92,310 103,305 Z" fill="#7D4924" />
+                  <polygon points="91,318 129,318 129,323 91,323" fill="#FAF3E3" />
+                  <path d="M146,305 L172,305 Q184,310 186,319 L146,319 Z" fill="#63381A" />
+                  <path d="M146,305 L164,305 L170,319 L146,319 Z" fill="#7D4924" />
+                  <polygon points="146,318 186,318 186,323 146,323" fill="#FAF3E3" />
+                </g>
+
+                <!-- Torso: Ocean-Blue Captain Jacket + Striped Sailor Tee + Gold Neckerchief -->
+                <g class="part-torso rig-part">
+                  <!-- Striped Sailor Shirt inside -->
+                  <rect x="122" y="138" width="32" height="78" fill="#FFFFFF" />
+                  <rect x="122" y="154" width="32" height="8" fill="#3793DE" />
+                  <rect x="122" y="170" width="32" height="8" fill="#3793DE" />
+                  <rect x="122" y="186" width="32" height="8" fill="#3793DE" />
+                  <rect x="122" y="202" width="32" height="8" fill="#3793DE" />
+
+                  <!-- Ocean-Blue Structured Jacket Left & Right -->
+                  <path d="M98,142 Q112,135 128,136 L128,220 L100,218 Q101,180 98,142 Z" fill="#2279C4" />
+                  <path d="M98,142 Q112,135 128,136 L124,158 L99,160 Z" fill="#469CE6" />
+                  <path d="M178,142 Q164,135 148,136 L148,220 L176,218 Q175,180 178,142 Z" fill="#195E9C" />
+                  <path d="M178,142 Q164,135 148,136 L151,158 L177,160 Z" fill="#2279C4" />
+
+                  <!-- Sharp Epaulettes & Gold Buttons -->
+                  <polygon points="97,140 118,135 119,142 98,146" fill="#F2BE2B" />
+                  <polygon points="158,135 179,140 178,146 157,142" fill="#D99B14" />
+                  <circle cx="122" cy="166" r="3.2" fill="#F2BE2B" />
+                  <circle cx="122" cy="184" r="3.2" fill="#F2BE2B" />
+                  <circle cx="122" cy="202" r="3.2" fill="#F2BE2B" />
+                  <circle cx="154" cy="166" r="3.2" fill="#D99B14" />
+                  <circle cx="154" cy="184" r="3.2" fill="#D99B14" />
+                  <circle cx="154" cy="202" r="3.2" fill="#D99B14" />
+
+                  <!-- Bright Yellow Sailor Neckerchief -->
+                  <polygon points="120,135 156,135 144,152 132,152" fill="#F2BE2B" />
+                  <polygon points="134,148 142,148 131,168 124,162" fill="#FFD354" />
+                  <polygon points="136,148 144,148 153,164 145,169" fill="#D99B14" />
+                  <polygon points="133,144 143,144 144,152 132,152" fill="#E3A518" />
+
+                  <!-- Belt -->
+                  <rect x="105" y="214" width="66" height="9" fill="#132940" />
+                  <rect x="133" y="213" width="10" height="11" fill="#F2BE2B" />
+                </g>
+
+                <!-- Right Arm (Raised Holding Brass Spyglass!) -->
+                <g class="part-arm-r rig-part">
+                  <path d="M172,146 L186,144 L199,182 L185,187 Z" fill="#195E9C" />
+                  <path d="M185,187 L199,182 L218,146 L206,139 Z" fill="#2279C4" />
+                  <polygon points="203,143 217,150 221,144 207,137" fill="#F2BE2B" />
+                  <path d="M207,138 L220,144 L224,132 L213,126 Z" fill="#F2BC97" />
+                  <!-- Brass Spyglass (Nested translate) -->
+                  <g transform="translate(218, 126) rotate(-32)">
+                    <g class="part-prop-float">
+                      <polygon points="-14,-6 14,-8 14,8 -14,6" fill="#7D4924" />
+                      <polygon points="-14,-6 14,-8 14,0 -14,0" fill="#9E6234" />
+                      <polygon points="14,-9 28,-11 28,11 14,9" fill="#F2BE2B" />
+                      <polygon points="14,0 28,0 28,11 14,9" fill="#C98E12" />
+                      <polygon points="-24,-4 -14,-5 -14,5 -24,4" fill="#D99B14" />
+                      <ellipse cx="28" cy="0" rx="3" ry="11" fill="#6CC0FF" />
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Head + Captain Cap (Pops up on Liar!) -->
+                <g class="part-head rig-part">
+                  <path d="M130,118 L146,118 L147,136 L129,136 Z" fill="#E0A17B" />
+                  <path d="M130,118 L146,118 L146,126 Q138,129 130,125 Z" fill="#CC8C66" />
+
+                  <!-- Ears -->
+                  <path d="M104,88 Q98,90 100,101 Q103,105 108,103 Z" fill="#E0A17B" />
+                  <path d="M172,88 Q178,90 176,101 Q173,105 168,103 Z" fill="#E8AE8A" />
+
+                  <!-- Sculpted Male Jawline (Crisper & Squarer than Cô Ba) -->
+                  <path d="M108,68 L168,68 L170,99 L158,120 L138,127 L118,120 L106,99 Z" fill="#F2BC97" />
+                  <path d="M150,68 L168,68 L170,99 L158,120 L138,127 L149,112 Z" fill="#E3A580" />
+                  <!-- Nose -->
+                  <polygon points="140,86 146,100 137,101" fill="#D18E68" />
+
+                  <!-- Captain Expressions -->
+                  <g class="expr-normal">
+                    <path d="M115,85 L131,84 L131,91 L116,91 Z" fill="#FFFFFF" />
+                    <circle cx="125" cy="88" r="3.8" fill="#1A2229" />
+                    <circle cx="126.5" cy="86.5" r="1.3" fill="#FFFFFF" />
+                    <path d="M147,84 L163,85 L162,91 L147,91 Z" fill="#FFFFFF" />
+                    <circle cx="156" cy="88" r="3.8" fill="#1A2229" />
+                    <circle cx="157.5" cy="86.5" r="1.3" fill="#FFFFFF" />
+                    <!-- Thick Confident Brows -->
+                    <polygon points="112,75 133,77 132,82 111,80" fill="#1D232A" />
+                    <polygon points="146,77 166,73 167,78 147,82" fill="#1D232A" />
+                    <!-- Cocky Grin -->
+                    <path d="M127,109 Q142,113 154,105 L152,111 Q140,117 127,113 Z" fill="#9E4B35" />
+                    <polygon points="131,109 150,107 148,111 132,112" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-bluff">
+                    <polygon points="114,86 131,86 131,90 115,90" fill="#FFFFFF" />
+                    <circle cx="127" cy="88" r="3" fill="#1A2229" />
+                    <polygon points="147,86 164,86 163,90 147,90" fill="#FFFFFF" />
+                    <circle cx="159" cy="88" r="3" fill="#1A2229" />
+                    <polygon points="112,78 133,82 132,86 112,82" fill="#1D232A" />
+                    <polygon points="146,82 167,76 168,80 147,86" fill="#1D232A" />
+                    <path d="M128,111 Q144,111 156,104 L154,109 Q142,115 128,114 Z" fill="#9E4B35" />
+                  </g>
+                  <g class="expr-liar">
+                    <ellipse cx="123" cy="88" rx="8" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="123" cy="88" r="3" fill="#1A2229" />
+                    <ellipse cx="155" cy="88" rx="8" ry="6.5" fill="#FFFFFF" />
+                    <circle cx="155" cy="88" r="3" fill="#1A2229" />
+                    <polygon points="113,73 132,77 131,81 112,77" fill="#1D232A" />
+                    <polygon points="147,77 166,73 167,77 148,81" fill="#1D232A" />
+                    <rect x="132" y="106" width="16" height="11" rx="4" fill="#8C281E" />
+                    <rect x="135" y="107" width="10" height="3.5" fill="#FFFFFF" />
+                  </g>
+                  <g class="expr-win">
+                    <path d="M115,89 Q123,80 131,89 L128,91 Q123,85 118,91 Z" fill="#1D232A" />
+                    <path d="M147,89 Q155,80 163,89 L160,91 Q155,85 150,91 Z" fill="#1D232A" />
+                    <polygon points="112,74 133,76 132,80 111,78" fill="#1D232A" />
+                    <polygon points="146,76 166,74 167,78 147,80" fill="#1D232A" />
+                    <path d="M124,105 L154,105 Q152,117 139,118 Q126,117 124,105 Z" fill="#8C281E" />
+                    <polygon points="127,106 151,106 149,111 129,111" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Spiky Dark Hair Peeking Under Cap -->
+                  <path d="M104,70 L114,66 L124,74 L138,65 L156,74 L172,68 L174,88 L167,88 L164,74 L112,74 L109,88 L102,88 Z" fill="#232B34" />
+
+                  <!-- ICONIC OCEAN-BLUE CAPTAIN CAP (Pops up on Liar!) -->
+                  <g class="part-hat rig-part">
+                    <!-- Crown -->
+                    <path d="M98,52 Q138,24 180,50 L172,70 L104,70 Z" fill="#2279C4" />
+                    <path d="M144,35 Q166,40 180,50 L172,70 L144,70 Z" fill="#195E9C" />
+                    <path d="M104,48 Q126,34 150,37 L146,47 Q126,44 108,54 Z" fill="#469CE6" />
+                    <!-- Navy Cap Band & Gold Trim -->
+                    <rect x="104" y="62" width="68" height="10" fill="#132940" />
+                    <rect x="104" y="60" width="68" height="3.5" fill="#F2BE2B" />
+                    <!-- Crisp Glossy Visor -->
+                    <path d="M104,70 L174,70 Q176,81 144,82 Q112,82 104,70 Z" fill="#18222C" />
+                    <path d="M114,72 L152,72 L148,76 L116,76 Z" fill="#374859" />
+                    <!-- Gold Compass Emblem -->
+                    <polygon points="139,40 144,48 152,50 144,53 139,60 134,53 126,50 134,48" fill="#FFD354" />
+                    <circle cx="139" cy="50" r="3" fill="#132940" />
+                  </g>
+                </g>
+              </g>
+            </svg>
